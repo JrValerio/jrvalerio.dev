@@ -9,7 +9,7 @@ type Props = {
   className?: string;
 };
 
-/** Condensed uppercase title ending in an accent dot, with optional mono eyebrow. */
+/** Swiss title: Inter semibold, tight tracking, an accent dot; optional mono eyebrow. */
 export default function SectionTitle({ eyebrow, children, as: Heading = "h2", id, className }: Props) {
   return (
     <div className={cx("flex flex-col gap-3", className)}>
@@ -20,7 +20,7 @@ export default function SectionTitle({ eyebrow, children, as: Heading = "h2", id
       )}
       <Heading
         id={id}
-        className="font-[family-name:var(--jv-font-display)] text-[clamp(2.5rem,6vw,4.5rem)] leading-[0.95] text-[var(--jv-fg)] uppercase"
+        className="font-[family-name:var(--jv-font-display)] text-[clamp(2rem,4.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.035em] text-[var(--jv-fg)] text-balance"
       >
         {children}
         <span aria-hidden="true" className="text-[var(--jv-accent)]">

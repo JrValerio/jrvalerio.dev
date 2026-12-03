@@ -17,21 +17,19 @@ export default function HomePage({ locale, prefixed }: Props) {
 
   return (
     <>
-      <section aria-labelledby="hero-title" className="relative overflow-hidden border-b border-[var(--jv-border)]">
+      <section aria-labelledby="hero-title" className="relative overflow-hidden border-b border-[var(--jv-border)] bg-[linear-gradient(to_right,color-mix(in_oklab,var(--jv-border)_45%,transparent)_1px,transparent_1px)] bg-[size:calc(100%/12)_100%] max-lg:bg-none">
         <div className={`${container} relative z-10 grid items-center gap-10 py-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16 lg:py-24`}>
           <div className="flex flex-col gap-5">
             <div className="flex flex-wrap items-center gap-3">
               <AvailabilityBadge>{t.hero.available}</AvailabilityBadge>
             </div>
-            <p className="origin-left -rotate-3 font-[family-name:var(--jv-font-script)] text-3xl text-[var(--jv-accent)] md:text-4xl">{t.hero.hello}</p>
-            <h1 id="hero-title" className="font-[family-name:var(--jv-font-display)] text-[clamp(3.25rem,9vw,7rem)] leading-[0.9] uppercase">
+            <h1 id="hero-title" className="font-[family-name:var(--jv-font-display)] text-[clamp(3rem,7.5vw,6.25rem)] leading-[0.95] font-semibold tracking-[-0.045em]">
               <span className="block">Amaro</span>
-              {/* Extra top room so the acute accent on the Ú clears the line above. */}
-              <span className="block pt-[0.2em]">
+              <span className="block">
                 Júnior<span aria-hidden="true" className="text-[var(--jv-accent)]">.</span>
               </span>
             </h1>
-            <p className="text-[15px] font-extrabold tracking-[0.1em] text-[var(--jv-accent)] uppercase">{t.hero.role}</p>
+            <p className="font-[family-name:var(--jv-font-mono)] text-sm tracking-[0.04em] text-[var(--jv-accent)]">{t.hero.role}</p>
             <p className="max-w-[30rem] text-base leading-relaxed text-[var(--jv-muted)] md:text-lg">{t.hero.pitch}</p>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-1">
               <Button href={path("/v2/projetos")}>
@@ -59,7 +57,7 @@ export default function HomePage({ locale, prefixed }: Props) {
               height={1500}
               preload
               sizes="(min-width: 1024px) 480px, (min-width: 640px) 420px, 90vw"
-              className="aspect-[4/5] h-auto w-full rounded-lg border border-[var(--jv-border)] object-cover"
+              className="aspect-[4/5] h-auto w-full border border-[var(--jv-border)] object-cover"
             />
           </div>
         </div>
@@ -83,7 +81,7 @@ export default function HomePage({ locale, prefixed }: Props) {
       <section aria-labelledby="cta-title" className="py-16 md:py-24">
         <div className={`${container} flex flex-col items-start gap-6 md:flex-row md:items-end md:justify-between`}>
           <div className="flex max-w-2xl flex-col gap-4">
-            <h2 id="cta-title" className="font-[family-name:var(--jv-font-display)] text-[clamp(2.25rem,5vw,4rem)] leading-[0.95] uppercase">
+            <h2 id="cta-title" className="font-[family-name:var(--jv-font-display)] text-[clamp(2rem,4.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.035em] text-balance">
               {t.home.ctaTitle}
             </h2>
             <p className="text-lg leading-relaxed text-[var(--jv-muted)]">{t.home.ctaText}</p>

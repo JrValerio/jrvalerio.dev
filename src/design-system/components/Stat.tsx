@@ -19,7 +19,7 @@ export default function StatList({
         {items.map((item) => (
           <div key={item.label} className="flex flex-col-reverse gap-1">
             <dt className="text-xs leading-snug font-bold tracking-[0.06em] text-[var(--jv-muted)] uppercase">{item.label}</dt>
-            <dd className="font-[family-name:var(--jv-font-display)] text-4xl leading-none text-[var(--jv-accent)]">{item.value}</dd>
+            <dd className="font-[family-name:var(--jv-font-display)] text-4xl leading-none font-semibold tracking-[-0.03em] text-[var(--jv-fg)]">{item.value}</dd>
           </div>
         ))}
       </dl>

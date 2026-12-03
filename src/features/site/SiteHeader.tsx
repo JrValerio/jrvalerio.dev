@@ -87,7 +87,7 @@ export default function SiteHeader({ locale, homeHref, links, contactHref, copy 
       <div className="mx-auto flex min-h-[72px] w-full max-w-[1280px] items-center justify-between gap-6 px-5 md:px-10">
         <Link
           href={homeHref}
-          className="inline-flex min-h-[44px] min-w-[44px] items-center font-[family-name:var(--jv-font-display)] text-3xl leading-none text-[var(--jv-fg)] focus-visible:outline-2 focus-visible:outline-[var(--jv-accent)]"
+          className="inline-flex min-h-[44px] min-w-[44px] items-center font-[family-name:var(--jv-font-display)] text-2xl font-bold tracking-[-0.04em] leading-none text-[var(--jv-fg)] focus-visible:outline-2 focus-visible:outline-[var(--jv-accent)]"
         >
           JR<span className="text-[var(--jv-accent)]">.</span>
           <span className="sr-only"> Amaro Júnior</span>
@@ -130,7 +130,7 @@ export default function SiteHeader({ locale, homeHref, links, contactHref, copy 
           <nav aria-label={copy.navLabel}>
             {navList(
               "flex flex-col divide-y divide-[var(--jv-border)] text-[var(--jv-muted)]",
-              "w-full py-2 font-[family-name:var(--jv-font-display)] text-3xl font-normal uppercase",
+              "w-full py-2 font-[family-name:var(--jv-font-display)] text-2xl font-semibold tracking-[-0.02em]",
             )}
           </nav>
           {/* Rendered only while open: the desktop copies would otherwise share the radio group name. */}

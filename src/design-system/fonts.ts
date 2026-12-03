@@ -1,15 +1,16 @@
-import { Anton, Caveat, JetBrains_Mono, Manrope } from "next/font/google";
+import { Caveat, Inter, JetBrains_Mono } from "next/font/google";
 
-export const display = Anton({
+// Version B (UI UX Pro Max: Minimalism & Swiss Style, Inter for headings and text).
+export const display = Inter({
   subsets: ["latin"],
-  weight: "400",
+  weight: ["600", "700"],
   variable: "--jv-font-display",
   display: "swap",
 });
 
-export const body = Manrope({
+export const body = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "700", "800"],
+  weight: ["400", "500", "600", "700"],
   variable: "--jv-font-body",
   display: "swap",
 });
