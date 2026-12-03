@@ -29,7 +29,7 @@ export default function ThemeToggle({ classNameExtra = "" }: ThemeToggleProps) {
       className={`p-2 rounded-full border border-gray-300 dark:border-gray-500
         hover:bg-gray-200 dark:hover:bg-gray-800
         transition-colors duration-300 ease-in-out
-        shadow focus:outline-none focus:ring-2 focus:ring-teal-400 dark:focus:ring-blue-500
+        shadow focus:ring-2 focus:ring-teal-400 dark:focus:ring-blue-500
         focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-gray-950
         flex items-center justify-center
         ${classNameExtra}`}

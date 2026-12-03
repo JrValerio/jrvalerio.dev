@@ -25,7 +25,7 @@ export default function NotFound() {
       <Link
         href="/v2"
         className="px-5 py-2 rounded-lg bg-[var(--jr-accent)] text-white text-sm font-medium
-                   hover:opacity-90 transition-opacity focus-visible:outline-none
+                   hover:opacity-90 transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2
                    focus-visible:ring-2 focus-visible:ring-[var(--jr-accent)]"
       >
         Voltar ao início

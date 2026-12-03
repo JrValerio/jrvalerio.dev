@@ -1030,3 +1030,74 @@ html[data-theme="dark"] .frame_line {
   }
 }
   
+
+/*
+ * Bridge: pages written for the legacy shell read --jr-* tokens. Inside the
+ * site shell they resolve to the design system, so every page shares one
+ * palette and one type scale without rewriting each page.
+ */
+.jv-site,
+body:has(.jv-site) {
+  --jr-background: var(--jv-bg);
+  /* Legacy cards sit on the page colour; raised panels failed muted-text contrast in dark. */
+  --jr-surface: var(--jv-bg);
+  --jr-text: var(--jv-fg);
+  --jr-muted: var(--jv-muted);
+  --jr-accent: var(--jv-accent);
+  --jr-border: var(--jv-border);
+  --jr-border-strong: var(--jv-border);
+  --jr-spotlight: transparent;
+  --jr-spotlight-soft: transparent;
+  --jr-header-bg: var(--jv-bg);
+  --jr-card-shadow: none;
+  --jr-font-main: var(--jv-font-body);
+}
+
+body:has(.jv-site) {
+  background: var(--jv-bg);
+}
+
+/* Version A page CSS (taste-skill: page CSS only inside a visual or where the kit has no part). */
+.kit-a .work-grid { list-style: none; padding: 0; margin: 0; }
+.kit-a .work-cell { display: flex; }
+.kit-a .work-card { position: relative; flex: 1; gap: var(--s-3); }
+.kit-a .work-card__top { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
+.kit-a .work-card__num { font-family: var(--font-display); font-size: 40px; line-height: 1; letter-spacing: var(--display-tracking); color: var(--accent); }
+.kit-a .work-card__link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.kit-a .work-card:has(.work-card__link) { cursor: pointer; }
+.kit-a .work-card__link { display: inline-flex; align-items: center; min-height: 44px; }
+.kit-a .work-card__note { color: var(--muted); font-size: var(--t-small); }
+.kit-a .work-card__stack { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-4); margin-top: auto; padding: var(--s-4) 0 0; list-style: none; }
+.kit-a .work-card__stack li { display: inline-flex; align-items: center; gap: var(--s-2); font-size: var(--t-small); color: var(--muted); }
+.kit-a .work-group { margin: var(--s-6) 0 var(--s-5); font-size: var(--t-h3, 28px); }
+.kit-a .work-more { margin-top: var(--s-6); color: var(--muted); }
+:is(.nav, .footer) .kit-locale { display: flex; align-items: center; }
+:is(.nav, .footer) .kit-locale .nav__link[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; }
+.kit-a .about-body { font-size: var(--t-lead, 20px); line-height: 1.55; max-width: 52ch; }
+.kit-a .process-rows { list-style: none; padding: 0; }
+.kit-a .process-num { display: inline-block; min-width: 3ch; color: var(--accent); }
+.kit-a .tool-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3) var(--s-5); list-style: none; padding: 0; }
+.kit-a .tool-list li { display: flex; align-items: center; gap: var(--s-3); font-size: var(--t-body, 16px); }
+.kit-a .statement-photo { aspect-ratio: 4 / 5; border-radius: var(--r-lg); overflow: hidden; }
+.kit-a .statement-photo .frame__img { object-position: 35% 40%; }
+.kit-a .live-link small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
+.kit-a .form-sent { padding: var(--s-6); border: 1px solid var(--line); border-radius: var(--r-lg); font-size: var(--t-lead, 20px); }
+/* Version A ground: the kit's own --bg (#f3ece3), not the sand of the --jv light theme. */
+html body:has(.kit-a),
+.jv.kit-a[data-jv-theme] { --jv-bg: #f3ece3; --jv-raised: #e6d9c8; --jv-muted: #4a3a2e; background: #f3ece3; }
+.kit-a .about-photo { aspect-ratio: 3 / 4; height: auto; max-height: min(708px, 78svh); border-radius: var(--r-lg); overflow: hidden; }
+.kit-a .about-photo .frame__img { object-position: 50% 35%; }
+.kit-a .rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-body, 16px); line-height: 1.5; margin-top: var(--s-1); max-width: 64ch; }
+.kit-a .process-rows .rows__name { font-size: var(--t-card, 20px); font-weight: 500; }
+
+/* Tailwind 4 also ships `.start-N` (inset-inline-start); the kit's `.start-N` is a grid column start only. */
+.grid > [class*="start-"] { inset-inline-start: auto; }
+/* The kit's phone sheet holds the nav words; search and language move to the footer under 1024px. */
+@media (max-width: 1023px) { .nav .nav__actions > :not(.btn) { display: none; } }
+/* At 320-479px the bar holds the name and the menu only; the contact action stays in the closing. */
+@media (max-width: 479px) { .nav .nav__actions { display: none; } }
+/* Legacy pages (engineering, architecture, metrics, principles, archive, case studies) keep their own
+   flow: the kit's one-section-per-screen height applies only to sections built on the kit. */
+main.kit-a > section:not(.section, .hero) { height: auto; min-height: 0; padding-block: 48px; }
+.footer.closing .closing__cta > .btn { align-self: flex-start; width: auto; }
+main.kit-a > section:not(.section, .hero):first-child { padding-top: calc(var(--nav, 72px) + 40px); }

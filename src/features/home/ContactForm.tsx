@@ -2,60 +2,61 @@
 
 import { useActionState } from "react";
 import { sendContact, type ContactState } from "../../app/actions/send-contact";
-import { buttonClass } from "../../design-system";
 import type { HomeCopy } from "../../content/home";
 
 const initial: ContactState = { status: "idle" };
-const field =
-  "w-full rounded-md border border-[var(--jv-border)] bg-transparent px-4 py-3 text-[15px] text-[var(--jv-fg)] placeholder:text-[var(--jv-muted)] focus-visible:border-[var(--jv-accent)] focus-visible:outline-2 focus-visible:outline-[var(--jv-accent)]";
 
+/** Same wording as the server's zod messages, so the kit's inline check and the server agree. */
+const CLIENT_ERRORS = {
+  name: "Nome obrigatório",
+  email: "E-mail inválido",
+  message: "Mensagem muito curta (mínimo 10 caracteres)",
+} as const;
+
+/** The kit's booking-form shape (system.css .form/.field) on the existing Resend server action. */
 export default function ContactForm({ copy }: { copy: HomeCopy["contact"]["form"] }) {
   const [state, action, pending] = useActionState(sendContact, initial);
 
   if (state.status === "success") {
     return (
-      <p role="status" className="rounded-md border border-[var(--jv-border)] p-6 text-[var(--jv-fg)]">
+      <p role="status" className="form-sent">
         {copy.success}
       </p>
     );
   }
 
-  const error = (name: "name" | "email" | "message") =>
-    state.fieldErrors?.[name] ? (
-      <p id={`jv-${name}-error`} role="alert" className="text-sm text-[var(--jv-fg)] underline decoration-[var(--jv-accent)]">
-        {state.fieldErrors[name]}
+  const field = (name: "name" | "email" | "message", label: string, input: React.ReactNode) => (
+    <div className={name === "message" ? "field field--full" : "field"}>
+      <label htmlFor={`cf-${name}`}>{label}</label>
+      {input}
+      {/* Always rendered: system.js shows it (with this text) when the browser check fails; the server's reason replaces it. */}
+      <p className="field__error" id={`cf-${name}-error`} role="alert" hidden={!state.fieldErrors?.[name]}>
+        {state.fieldErrors?.[name] ?? CLIENT_ERRORS[name]}
       </p>
-    ) : null;
+    </div>
+  );
+
+  const describedBy = (name: "name" | "email" | "message") => `cf-${name}-error`;
 
   return (
-    <form action={action} className="flex flex-col gap-4" noValidate>
-      <div className="hidden" aria-hidden="true">
+    <form action={action} className="form" noValidate data-fix="Corrija {n} campo(s) destacado(s).">
+      <div hidden aria-hidden="true">
         <label>
           Website
           <input type="text" name="website_url_secondary" tabIndex={-1} autoComplete="off" defaultValue="" />
         </label>
       </div>
-      <div className="flex flex-col gap-2">
-        <label htmlFor="jv-name" className="text-sm font-bold text-[var(--jv-fg)]">{copy.name}</label>
-        <input id="jv-name" name="name" required autoComplete="name" className={field} aria-invalid={Boolean(state.fieldErrors?.name)} aria-describedby={state.fieldErrors?.name ? "jv-name-error" : undefined} />
-        {error("name")}
-      </div>
-      <div className="flex flex-col gap-2">
-        <label htmlFor="jv-email" className="text-sm font-bold text-[var(--jv-fg)]">{copy.email}</label>
-        <input id="jv-email" name="email" type="email" required autoComplete="email" className={field} aria-invalid={Boolean(state.fieldErrors?.email)} aria-describedby={state.fieldErrors?.email ? "jv-email-error" : undefined} />
-        {error("email")}
-      </div>
-      <div className="flex flex-col gap-2">
-        <label htmlFor="jv-message" className="text-sm font-bold text-[var(--jv-fg)]">{copy.message}</label>
-        <textarea id="jv-message" name="message" required rows={5} className={field} aria-invalid={Boolean(state.fieldErrors?.message)} aria-describedby={state.fieldErrors?.message ? "jv-message-error" : undefined} />
-        {error("message")}
-      </div>
+      {field("name", copy.name, <input id="cf-name" name="name" type="text" required autoComplete="name" aria-invalid={Boolean(state.fieldErrors?.name)} aria-describedby={describedBy("name")} />)}
+      {field("email", copy.email, <input id="cf-email" name="email" type="email" inputMode="email" required autoComplete="email" aria-invalid={Boolean(state.fieldErrors?.email)} aria-describedby={describedBy("email")} />)}
+      {field("message", copy.message, <textarea id="cf-message" name="message" required minLength={10} rows={5} aria-invalid={Boolean(state.fieldErrors?.message)} aria-describedby={describedBy("message")} />)}
       {state.status === "error" && state.message && (
-        <p role="alert" className="text-sm text-[var(--jv-fg)]">{state.message}</p>
+        <p role="alert" className="field__error">{state.message}</p>
       )}
-      <button type="submit" disabled={pending} className={buttonClass("primary", "self-start")}>
-        {pending ? copy.sending : copy.submit}
-      </button>
+      <div className="btn-row">
+        <button type="submit" className="btn btn--primary" disabled={pending}>
+          {pending ? copy.sending : copy.submit}
+        </button>
+      </div>
     </form>
   );
 }

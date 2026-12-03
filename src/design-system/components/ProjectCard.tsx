@@ -31,7 +31,7 @@ export default function ProjectCard({ index, title, summary, href, external, tag
           <a
             href={href}
             {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            className="after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none after:focus-visible:outline-2 after:focus-visible:outline-offset-2 after:focus-visible:outline-[var(--jv-accent)]"
+            className="after:absolute after:inset-0 after:rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--jv-accent)]"
           >
             {title}
             {external && <span className="sr-only"> ({newTabLabel})</span>}

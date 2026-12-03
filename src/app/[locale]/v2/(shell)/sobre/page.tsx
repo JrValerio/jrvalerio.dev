@@ -1,36 +1,37 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import About from "../../../../../components/About";
-import Stack from "../../../../../components/Stack";
-import { getLocaleFromSegment, type V2LocaleSegment } from "../../../../../i18n/v2";
+import AboutPage from "../../../../../features/site/AboutPage";
+import { homeCopy } from "../../../../../content/home";
+import {
+  getLanguageAlternates,
+  getLocaleFromSegment,
+  type V2LocaleSegment,
+} from "../../../../../i18n/v2";
 
 export const dynamic = "force-static";
 
-type LocalizedAboutPageProps = {
-  params: Promise<{ locale: string }>;
-};
+type Props = { params: Promise<{ locale: string }> };
 
-export async function generateMetadata({ params }: LocalizedAboutPageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale: segment } = await params;
   const locale = getLocaleFromSegment(segment as V2LocaleSegment);
   if (!locale) return {};
 
+  const page = homeCopy[locale].pages.about;
   return {
+    title: page.title,
+    description: page.description,
     alternates: {
       canonical: `/${segment}/v2/sobre`,
+      languages: getLanguageAlternates("/v2/sobre"),
     },
   };
 }
 
-export default async function LocalizedAboutPage({ params }: LocalizedAboutPageProps) {
+export default async function LocalizedAboutPage({ params }: Props) {
   const { locale: segment } = await params;
   const locale = getLocaleFromSegment(segment as V2LocaleSegment);
   if (!locale) notFound();
 
-  return (
-    <>
-      <About locale={locale} />
-      <Stack locale={locale} />
-    </>
-  );
+  return <AboutPage locale={locale} />;
 }

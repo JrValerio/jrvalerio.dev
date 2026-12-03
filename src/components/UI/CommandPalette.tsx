@@ -11,11 +11,13 @@ type CommandPaletteProps = {
   locale: V2Locale;
   prefixed: boolean;
   messages: V2Messages["commandPalette"];
+  /** Open on mount: the lazy launcher mounts the palette in response to an open request. */
+  initialOpen?: boolean;
 };
 
-export default function CommandPalette({ locale, prefixed, messages }: CommandPaletteProps) {
+export default function CommandPalette({ locale, prefixed, messages, initialOpen = false }: CommandPaletteProps) {
   const router = useRouter();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(initialOpen);
   const [query, setQuery] = useState("");
   const searchIndex = useMemo(() => getSearchIndex(locale, prefixed), [locale, prefixed]);
 
