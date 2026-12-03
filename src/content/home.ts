@@ -54,7 +54,7 @@ export const homeProjects: HomeProject[] = [
       "en-GB": "Agent that audits my repositories, proposes the work in batches and ships each batch as a tested PR with a monitored deploy.",
       es: "Agente que diagnostica mis repositorios, propone el trabajo por lotes y entrega cada lote como PR probada, con deploy acompañado.",
     },
-    href: "#processo",
+    href: "/v2/sobre#processo",
     tags: ["Claude", "MCP", "GitHub", "Vercel"],
     status: "inUse",
   },
@@ -155,7 +155,31 @@ export const contactLinks = {
 
 type Copy = {
   skip: string;
-  nav: { label: string; projects: string; about: string; journey: string; contact: string; talk: string };
+  nav: {
+    label: string;
+    home: string;
+    projects: string;
+    about: string;
+    engineering: string;
+    contact: string;
+    talk: string;
+    openMenu: string;
+    closeMenu: string;
+    search: string;
+  };
+  home: {
+    featuredEyebrow: string;
+    featuredTitle: string;
+    seeAllProjects: string;
+    ctaTitle: string;
+    ctaText: string;
+    ctaButton: string;
+  };
+  pages: {
+    projects: { title: string; description: string };
+    about: { title: string; description: string };
+    contact: { title: string; description: string };
+  };
   theme: { label: string; light: string; dark: string };
   locale: { label: string };
   hero: {
@@ -207,12 +231,36 @@ type Copy = {
       success: string;
     };
   };
-  footer: { archive: string; engineering: string; rights: string };
+  footer: { archive: string; engineering: string; architecture: string; metrics: string; principles: string; rights: string; more: string };
 };
 
 const pt: Copy = {
   skip: "Pular para o conteúdo",
-  nav: { label: "Seções", projects: "Projetos", about: "Sobre", journey: "Trajetória", contact: "Contato", talk: "Vamos conversar" },
+  nav: {
+    label: "Principal",
+    home: "Início",
+    projects: "Projetos",
+    about: "Sobre",
+    engineering: "Engenharia",
+    contact: "Contato",
+    talk: "Vamos conversar",
+    openMenu: "Abrir menu",
+    closeMenu: "Fechar menu",
+    search: "Buscar",
+  },
+  home: {
+    featuredEyebrow: "Em destaque",
+    featuredTitle: "Trabalho que está no ar",
+    seeAllProjects: "Ver todos os projetos",
+    ctaTitle: "Tem um produto para tirar do papel?",
+    ctaText: "Conte o que precisa. Respondo com um plano em lotes, prazo e custo.",
+    ctaButton: "Vamos conversar",
+  },
+  pages: {
+    projects: { title: "Projetos", description: "Produtos no ar e agentes de IA construídos por Amaro Júnior." },
+    about: { title: "Sobre", description: "Quem é Amaro Júnior, como um projeto anda e a trajetória até aqui." },
+    contact: { title: "Contato", description: "Fale com Amaro Júnior sobre um produto, um agente ou uma manutenção." },
+  },
   theme: { label: "Tema", light: "Claro", dark: "Escuro" },
   locale: { label: "Idioma" },
   hero: {
@@ -223,7 +271,7 @@ const pt: Copy = {
     pitch: "Construo produtos web e mobile de ponta a ponta e os agentes que diagnosticam, corrigem e colocam esses produtos no ar.",
     ctaProjects: "Ver projetos",
     ctaAgent: "Ver o Agente DEV em ação",
-    portraitAlt: "Amaro Júnior de terno azul-marinho e camisa branca",
+    portraitAlt: "Amaro Júnior de moletom vinho, braço cruzado à frente do peito, olhando para a câmera",
     statsLabel: "Em números",
     stats: { years: "Anos programando", products: "Produtos em produção", prs: "PRs entregues pelo Agente DEV" },
   },
@@ -273,12 +321,36 @@ const pt: Copy = {
     channels: "Canais",
     form: { name: "Nome", email: "E-mail", message: "Mensagem", submit: "Enviar mensagem", sending: "Enviando…", success: "Mensagem enviada. Respondo em breve." },
   },
-  footer: { archive: "Arquivo", engineering: "Engenharia", rights: "Amaro Júnior" },
+  footer: { archive: "Arquivo", engineering: "Engenharia", architecture: "Arquitetura", metrics: "Métricas", principles: "Princípios", rights: "Amaro Júnior", more: "Mais" },
 };
 
 const en: Copy = {
   skip: "Skip to content",
-  nav: { label: "Sections", projects: "Projects", about: "About", journey: "Journey", contact: "Contact", talk: "Let's talk" },
+  nav: {
+    label: "Main",
+    home: "Home",
+    projects: "Projects",
+    about: "About",
+    engineering: "Engineering",
+    contact: "Contact",
+    talk: "Let's talk",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+    search: "Search",
+  },
+  home: {
+    featuredEyebrow: "Featured",
+    featuredTitle: "Work that is live",
+    seeAllProjects: "See all projects",
+    ctaTitle: "Got a product to get off the ground?",
+    ctaText: "Tell me what you need. I reply with a plan in batches, a timeline and a cost.",
+    ctaButton: "Let's talk",
+  },
+  pages: {
+    projects: { title: "Projects", description: "Live products and AI agents built by Amaro Júnior." },
+    about: { title: "About", description: "Who Amaro Júnior is, how a project runs and the journey so far." },
+    contact: { title: "Contact", description: "Talk to Amaro Júnior about a product, an agent or maintenance work." },
+  },
   theme: { label: "Theme", light: "Light", dark: "Dark" },
   locale: { label: "Language" },
   hero: {
@@ -289,7 +361,7 @@ const en: Copy = {
     pitch: "I build web and mobile products end to end, and the agents that audit, fix and ship those products.",
     ctaProjects: "See projects",
     ctaAgent: "See Agente DEV at work",
-    portraitAlt: "Amaro Júnior in a navy suit and white shirt",
+    portraitAlt: "Amaro Júnior in a burgundy hoodie, arm across his chest, looking at the camera",
     statsLabel: "In numbers",
     stats: { years: "Years coding", products: "Products in production", prs: "PRs shipped by Agente DEV" },
   },
@@ -339,12 +411,36 @@ const en: Copy = {
     channels: "Channels",
     form: { name: "Name", email: "Email", message: "Message", submit: "Send message", sending: "Sending…", success: "Message sent. I'll reply soon." },
   },
-  footer: { archive: "Archive", engineering: "Engineering", rights: "Amaro Júnior" },
+  footer: { archive: "Archive", engineering: "Engineering", architecture: "Architecture", metrics: "Metrics", principles: "Principles", rights: "Amaro Júnior", more: "More" },
 };
 
 const es: Copy = {
   skip: "Saltar al contenido",
-  nav: { label: "Secciones", projects: "Proyectos", about: "Sobre mí", journey: "Trayectoria", contact: "Contacto", talk: "Hablemos" },
+  nav: {
+    label: "Principal",
+    home: "Inicio",
+    projects: "Proyectos",
+    about: "Sobre mí",
+    engineering: "Ingeniería",
+    contact: "Contacto",
+    talk: "Hablemos",
+    openMenu: "Abrir menú",
+    closeMenu: "Cerrar menú",
+    search: "Buscar",
+  },
+  home: {
+    featuredEyebrow: "Destacados",
+    featuredTitle: "Trabajo que está en línea",
+    seeAllProjects: "Ver todos los proyectos",
+    ctaTitle: "¿Tienes un producto por lanzar?",
+    ctaText: "Cuéntame qué necesitas. Respondo con un plan por lotes, plazo y costo.",
+    ctaButton: "Hablemos",
+  },
+  pages: {
+    projects: { title: "Proyectos", description: "Productos en línea y agentes de IA creados por Amaro Júnior." },
+    about: { title: "Sobre mí", description: "Quién es Amaro Júnior, cómo avanza un proyecto y la trayectoria hasta aquí." },
+    contact: { title: "Contacto", description: "Habla con Amaro Júnior sobre un producto, un agente o un mantenimiento." },
+  },
   theme: { label: "Tema", light: "Claro", dark: "Oscuro" },
   locale: { label: "Idioma" },
   hero: {
@@ -355,7 +451,7 @@ const es: Copy = {
     pitch: "Construyo productos web y móviles de punta a punta, y los agentes que diagnostican, corrigen y publican esos productos.",
     ctaProjects: "Ver proyectos",
     ctaAgent: "Ver el Agente DEV en acción",
-    portraitAlt: "Amaro Júnior con traje azul marino y camisa blanca",
+    portraitAlt: "Amaro Júnior con sudadera granate, el brazo cruzado sobre el pecho, mirando a la cámara",
     statsLabel: "En números",
     stats: { years: "Años programando", products: "Productos en producción", prs: "PRs entregadas por el Agente DEV" },
   },
@@ -405,7 +501,7 @@ const es: Copy = {
     channels: "Canales",
     form: { name: "Nombre", email: "Correo", message: "Mensaje", submit: "Enviar mensaje", sending: "Enviando…", success: "Mensaje enviado. Respondo pronto." },
   },
-  footer: { archive: "Archivo", engineering: "Ingeniería", rights: "Amaro Júnior" },
+  footer: { archive: "Archivo", engineering: "Ingeniería", architecture: "Arquitectura", metrics: "Métricas", principles: "Principios", rights: "Amaro Júnior", more: "Más" },
 };
 
 export const homeCopy: Record<V2Locale, Copy> = { "pt-BR": pt, "en-GB": en, es };

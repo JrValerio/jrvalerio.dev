@@ -1030,3 +1030,29 @@ html[data-theme="dark"] .frame_line {
   }
 }
   
+
+/*
+ * Bridge: pages written for the legacy shell read --jr-* tokens. Inside the
+ * site shell they resolve to the design system, so every page shares one
+ * palette and one type scale without rewriting each page.
+ */
+.jv-site,
+body:has(.jv-site) {
+  --jr-background: var(--jv-bg);
+  /* Legacy cards sit on the page colour; raised panels failed muted-text contrast in dark. */
+  --jr-surface: var(--jv-bg);
+  --jr-text: var(--jv-fg);
+  --jr-muted: var(--jv-muted);
+  --jr-accent: var(--jv-accent);
+  --jr-border: var(--jv-border);
+  --jr-border-strong: var(--jv-border);
+  --jr-spotlight: transparent;
+  --jr-spotlight-soft: transparent;
+  --jr-header-bg: var(--jv-bg);
+  --jr-card-shadow: none;
+  --jr-font-main: var(--jv-font-body);
+}
+
+body:has(.jv-site) {
+  background: var(--jv-bg);
+}

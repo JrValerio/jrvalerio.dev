@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { LOCALE_COOKIE_NAME, V2_LOCALES, type V2Locale } from "../../i18n/routing";
 import { localizePathname } from "../../i18n/v2";
 
@@ -12,11 +12,12 @@ function persistLocale(locale: V2Locale) {
 
 export default function LocaleSwitch({ locale, label }: { locale: V2Locale; label: string }) {
   const router = useRouter();
+  const pathname = usePathname() ?? "/v2";
 
   function select(next: V2Locale) {
     if (next === locale) return;
     persistLocale(next);
-    router.push(localizePathname("/v2", next));
+    router.push(localizePathname(pathname, next));
   }
 
   return (
@@ -27,7 +28,7 @@ export default function LocaleSwitch({ locale, label }: { locale: V2Locale; labe
           type="button"
           aria-pressed={value === locale}
           onClick={() => select(value)}
-          className="min-h-[36px] rounded-full px-2 whitespace-nowrap font-[family-name:var(--jv-font-mono)] text-[11px] text-[var(--jv-muted)] aria-pressed:text-[var(--jv-fg)] aria-pressed:underline aria-pressed:decoration-[var(--jv-accent)] aria-pressed:underline-offset-4 focus-visible:outline-2 focus-visible:outline-[var(--jv-accent)]"
+          className="min-h-[44px] min-w-[44px] rounded-full px-2 whitespace-nowrap font-[family-name:var(--jv-font-mono)] text-xs text-[var(--jv-muted)] aria-pressed:text-[var(--jv-fg)] aria-pressed:underline aria-pressed:decoration-[var(--jv-accent)] aria-pressed:underline-offset-4 focus-visible:outline-2 focus-visible:outline-[var(--jv-accent)]"
         >
           {LABELS[value]}
         </button>
