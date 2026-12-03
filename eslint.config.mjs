@@ -31,5 +31,8 @@ export default defineConfig([
     "test-results/**",
     ".lighthouseci/**",
     "next-env.d.ts",
+    // Vendored taste-skill kit (design version A): third-party files, kept as shipped.
+    "public/assets/**",
+    "playwright.local.config.ts",
   ]),
 ]);

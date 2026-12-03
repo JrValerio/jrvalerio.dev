@@ -1,0 +1,146 @@
+[
+ {
+  "file": "react.svg",
+  "name": "React",
+  "set": "logos",
+  "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+  "licence": "CC0-1.0",
+  "trademark": true
+ },
+ {
+  "file": "nodejs.svg",
+  "name": "Node.js",
+  "set": "logos",
+  "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+  "licence": "CC0-1.0",
+  "trademark": true
+ },
+ {
+  "file": "postgres.svg",
+  "name": "PostgreSQL",
+  "set": "logos",
+  "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+  "licence": "CC0-1.0",
+  "trademark": true
+ },
+ {
+  "file": "google-cloud.svg",
+  "name": "Google Cloud",
+  "set": "logos",
+  "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+  "licence": "CC0-1.0",
+  "trademark": true
+ },
+ {
+  "file": "typescript.svg",
+  "name": "Typescript",
+  "set": "logos",
+  "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+  "licence": "CC0-1.0",
+  "trademark": true
+ },
+ {
+  "file": "claude.svg",
+  "name": "Claude",
+  "set": "logos",
+  "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+  "licence": "CC0-1.0",
+  "trademark": true
+ },
+ {
+  "file": "mcp.svg",
+  "name": "Model Context Protocol",
+  "set": "logos",
+  "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+  "licence": "CC0-1.0",
+  "trademark": true
+ },
+ {
+  "file": "github.svg",
+  "name": "GitHub",
+  "set": "logos",
+  "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+  "licence": "CC0-1.0",
+  "trademark": true
+ },
+ {
+  "file": "vercel.svg",
+  "name": "Vercel",
+  "set": "logos",
+  "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+  "licence": "CC0-1.0",
+  "trademark": true
+ },
+ {
+  "file": "nextjs.svg",
+  "name": "Next.js",
+  "set": "logos",
+  "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+  "licence": "CC0-1.0",
+  "trademark": true
+ },
+ {
+  "file": "playwright.svg",
+  "name": "Playwright",
+  "set": "logos",
+  "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+  "licence": "CC0-1.0",
+  "trademark": true
+ },
+ {
+  "file": "vitest.svg",
+  "name": "Vitest",
+  "set": "logos",
+  "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+  "licence": "CC0-1.0",
+  "trademark": true
+ },
+ {
+  "file": "neon.svg",
+  "name": "Neon",
+  "set": "logos",
+  "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+  "licence": "CC0-1.0",
+  "trademark": true
+ },
+ {
+  "file": "tailwindcss.svg",
+  "name": "Tailwind CSS",
+  "set": "logos",
+  "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+  "licence": "CC0-1.0",
+  "trademark": true
+ },
+ {
+  "file": "ui-accessibility.svg",
+  "name": "accessibility",
+  "set": "ui",
+  "source": "@iconify-json/lucide@1.2.100",
+  "licence": "ISC",
+  "trademark": false
+ },
+ {
+  "file": "ui-audio-lines.svg",
+  "name": "audio-lines",
+  "set": "ui",
+  "source": "@iconify-json/lucide@1.2.100",
+  "licence": "ISC",
+  "trademark": false
+ },
+ {
+  "file": "ui-mic.svg",
+  "name": "mic",
+  "set": "ui",
+  "source": "@iconify-json/lucide@1.2.100",
+  "licence": "ISC",
+  "trademark": false
+ },
+ {
+  "file": "ui-workflow.svg",
+  "name": "workflow",
+  "set": "ui",
+  "source": "@iconify-json/lucide@1.2.100",
+  "licence": "ISC",
+  "trademark": false
+ }
+]
