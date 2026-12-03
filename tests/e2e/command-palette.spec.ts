@@ -46,21 +46,11 @@ test.describe("Command palette", () => {
     await expect(items.first()).toBeVisible({ timeout: 2000 });
   });
 
-  test("mobile: search button opens palette on small viewport", async ({ page }) => {
-    // Use a viewport below lg breakpoint (1024 px) so the mobile nav is visible
+  test("mobile: Ctrl+K opens palette on small viewport", async ({ page }) => {
+    // Version A keeps search in the desktop bar; on a phone the kit's sheet holds the page links only.
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto("/v2/projetos", { waitUntil: "networkidle" });
-
-    // Open mobile menu
-    const menuButton = page.getByRole("button", { name: /abrir menu|open menu/i });
-    await expect(menuButton).toBeVisible({ timeout: 5000 });
-    await menuButton.click();
-
-    // Click the search button inside the mobile panel
-    const searchButton = page.getByRole("button", { name: /buscar|search/i }).first();
-    await expect(searchButton).toBeVisible({ timeout: 3000 });
-    await searchButton.click();
-
+    await page.keyboard.press("Control+k");
     await expect(page.getByRole("dialog")).toBeVisible({ timeout: 3000 });
   });
 });

@@ -30,7 +30,7 @@ export default function LocaleSwitcher({ locale, messages }: LocaleSwitcherProps
       <span className="sr-only">{messages.label}</span>
       <select
         aria-label={messages.label}
-        className="rounded border border-[var(--jr-border)] bg-transparent px-2 py-1 text-[10px] uppercase tracking-wide text-[var(--jr-muted)] focus:outline-none focus-visible:border-[var(--jr-accent)]"
+        className="rounded border border-[var(--jr-border)] bg-transparent px-2 py-1 text-[10px] uppercase tracking-wide text-[var(--jr-muted)] focus-visible:outline-2 focus-visible:outline-[var(--jr-accent)]"
         value={locale}
         onChange={onChange}
       >

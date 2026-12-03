@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Schibsted_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import AppAnalyticsTracker from "../components/AppAnalyticsTracker";
 import AppThemeProvider from "../components/AppThemeProvider";
@@ -13,6 +13,14 @@ import "../styles/globals.css";
 const geist = Geist({
   subsets: ["latin"],
   variable: "--font-geist",
+});
+
+// Version A (taste-skill deal: type schibsted). system.css reads --font-display / --font-text.
+const schibsted = Schibsted_Grotesk({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-schibsted",
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
@@ -56,15 +64,31 @@ export const metadata: Metadata = {
   icons: {
     icon: "/img/perfil.png",
   },
+  other: {
+    "site-kind": "other",
+    "page-type": "service",
+  },
 };
+
+// The kit's entrance and moment guards run before the first paint (taste-skill motion.md, moments.md).
+const kitGuards =
+  "document.documentElement.classList.add('m-enter');setTimeout(function(){document.documentElement.classList.add('m-enter-done')},700);" +
+  "document.documentElement.classList.add('mo-js');setTimeout(function(){document.documentElement.classList.add('mo-safe')},2500);";
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="pt-BR"
-      className={`${geist.variable} ${geistMono.variable}`}
+      className={`${geist.variable} ${geistMono.variable} ${schibsted.variable}`}
+      data-type="service"
+      data-radius="soft"
+      data-buttons="block"
+      data-motion=""
       suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: kitGuards }} />
+      </head>
       <body>
         <JsonLd data={getPersonJsonLd()} />
         <AppThemeProvider>

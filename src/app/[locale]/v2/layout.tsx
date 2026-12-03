@@ -21,5 +21,6 @@ export default async function LocalizedV2Layout({ children, params }: LocalizedV
 
   if (!locale) notFound();
 
-  return <div lang={locale}>{children}</div>;
+  // No wrapper element: the kit wants header, main and footer as children of body; SiteShell sets lang on each.
+  return children;
 }

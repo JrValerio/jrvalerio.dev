@@ -11,7 +11,7 @@ test.describe("Locale switching", () => {
   test("switching to EN-GB navigates to /en-gb/v2", async ({ page }) => {
     await page.goto("/v2", { waitUntil: "networkidle" });
 
-    const enButton = page.getByRole("button", { name: LOCALE_LABELS["en-GB"] });
+    const enButton = page.getByRole("banner").getByRole("button", { name: LOCALE_LABELS["en-GB"] });
     await enButton.click();
 
     await page.waitForURL("**/en-gb/v2**");
@@ -22,14 +22,14 @@ test.describe("Locale switching", () => {
     await page.goto("/en-gb/v2", { waitUntil: "networkidle" });
 
     // The EN-GB locale button should be in pressed state
-    const enButton = page.getByRole("button", { name: LOCALE_LABELS["en-GB"] });
+    const enButton = page.getByRole("banner").getByRole("button", { name: LOCALE_LABELS["en-GB"] });
     await expect(enButton).toHaveAttribute("aria-pressed", "true");
   });
 
   test("switching to ES-INTL navigates to /es-intl/v2", async ({ page }) => {
     await page.goto("/v2", { waitUntil: "networkidle" });
 
-    const esButton = page.getByRole("button", { name: LOCALE_LABELS.es });
+    const esButton = page.getByRole("banner").getByRole("button", { name: LOCALE_LABELS.es });
     await esButton.click();
 
     await page.waitForURL("**/es-intl/v2**");
@@ -39,7 +39,7 @@ test.describe("Locale switching", () => {
   test("switching back to PT-BR from EN-GB navigates to /v2", async ({ page }) => {
     await page.goto("/en-gb/v2", { waitUntil: "networkidle" });
 
-    const ptButton = page.getByRole("button", { name: LOCALE_LABELS["pt-BR"] });
+    const ptButton = page.getByRole("banner").getByRole("button", { name: LOCALE_LABELS["pt-BR"] });
     await ptButton.click();
 
     await page.waitForURL("**/v2");

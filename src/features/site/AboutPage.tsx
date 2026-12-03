@@ -1,89 +1,142 @@
-import { SectionTitle } from "../../design-system";
 import { homeCopy, liveProducts, tools } from "../../content/home";
 import type { V2Locale } from "../../i18n/v2";
-import { newTabLabel } from "./ProjectGrid";
+import { newTabLabel, toolIcon } from "./WorkCards";
 
 type Props = { locale: V2Locale };
 
-const container = "mx-auto w-full max-w-[1280px] px-5 md:px-10";
-const block = "border-t border-[var(--jv-border)] py-14 md:py-20";
+/** One photograph per chapter, none used elsewhere on the page (moments.md, photo-chapters). */
+const chapterPhotos = [
+  { file: "selfie-estudio", w: 960, h: 1280, pos: "50% 28%", alt: { "pt-BR": "Amaro de camiseta escura num estúdio com parede acolchoada", "en-GB": "Amaro in a dark T-shirt in a studio with a padded wall", es: "Amaro con camiseta oscura en un estudio de pared acolchada" } },
+  { file: "mongodb-workshop", w: 1200, h: 1600, pos: "50% 30%", alt: { "pt-BR": "Amaro de óculos e crachá num workshop do MongoDB.local", "en-GB": "Amaro with glasses and a badge at a MongoDB.local workshop", es: "Amaro con gafas y credencial en un taller de MongoDB.local" } },
+  { file: "meetup", w: 1600, h: 900, pos: "50% 55%", alt: { "pt-BR": "Plateia cheia num encontro de desenvolvedores", "en-GB": "A full room at a developer meetup", es: "Sala llena en un encuentro de desarrolladores" } },
+  { file: "google-cloud", w: 900, h: 1600, pos: "50% 32%", alt: { "pt-BR": "Amaro diante do logotipo do Google Cloud num evento", "en-GB": "Amaro in front of the Google Cloud logo at an event", es: "Amaro frente al logotipo de Google Cloud en un evento" } },
+  { file: "paulista-mirante", w: 1200, h: 1600, pos: "50% 52%", alt: { "pt-BR": "Amaro de moletom vinho no mirante da Avenida Paulista", "en-GB": "Amaro in a burgundy hoodie at a lookout over Avenida Paulista", es: "Amaro con sudadera granate en un mirador de la Avenida Paulista" } },
+] as const;
 
-/** Bio, delivery process, journey, live products and tools: everything that used to sit below the fold of the one-page home. */
+const copy = {
+  "pt-BR": { journeyLead: "Do primeiro código ao agente que entrega PRs: cinco passos, um de cada vez.", products: "Produtos no ar.", productsMuted: "Abra e use.", toolsLabel: "Ferramentas do dia a dia" },
+  "en-GB": { journeyLead: "From the first line of code to the agent that ships PRs: five steps, one at a time.", products: "Products live.", productsMuted: "Open them and use them.", toolsLabel: "Everyday tools" },
+  es: { journeyLead: "Del primer código al agente que entrega PRs: cinco pasos, uno a la vez.", products: "Productos en línea.", productsMuted: "Ábrelos y úsalos.", toolsLabel: "Herramientas del día a día" },
+} as const;
+
+const srcSet = (file: string) => `/img/a/${file}-800.webp 800w, /img/a/${file}-1600.webp 1600w`;
+
 export default function AboutPage({ locale }: Props) {
   const t = homeCopy[locale];
+  const c = copy[locale];
   const newTab = newTabLabel(locale);
 
   return (
     <>
-      <section aria-labelledby="sobre-title" className={`${container} grid gap-14 py-14 md:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]`}>
-        <div className="flex flex-col gap-6">
-          <SectionTitle as="h1" id="sobre-title" eyebrow={t.about.eyebrow}>{t.about.title}</SectionTitle>
-          {t.about.body.map((paragraph) => (
-            <p key={paragraph} className="max-w-xl text-lg leading-relaxed text-[var(--jv-muted)]">{paragraph}</p>
-          ))}
+      <section className="section" id="sobre" aria-labelledby="sobre-h" data-enter>
+        <div className="wrap grid grid--middle">
+          <div className="span-6 stack-6">
+            <div className="section-head">
+              <p className="t-label">{t.about.eyebrow}</p>
+              <h1 id="sobre-h">{t.about.title}</h1>
+            </div>
+            {t.about.body.map((paragraph) => (
+              <p key={paragraph} className="about-body">{paragraph}</p>
+            ))}
+          </div>
+          <div className="frame frame--photo span-5 start-8 about-photo">
+            <img
+              className="frame__img"
+              src="/img/a/escada-1600.webp"
+              srcSet={srcSet("escada")}
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              width={1200}
+              height={1600}
+              alt={locale === "pt-BR" ? "Amaro de moletom vinho sentado numa escada de madeira iluminada" : locale === "es" ? "Amaro con sudadera granate sentado en una escalera de madera iluminada" : "Amaro in a burgundy hoodie sitting on a lit wooden staircase"}
+              data-source="client"
+              data-subject="Amaro Júnior"
+            />
+          </div>
         </div>
-        <div id="processo" className="flex scroll-mt-24 flex-col gap-6">
-          <h2 className="font-[family-name:var(--jv-font-display)] text-3xl uppercase">{t.about.processTitle}</h2>
-          <ol className="flex flex-col">
+      </section>
+
+      <section className="section" id="trajetoria" data-moment="photo-chapters" aria-labelledby="trajetoria-h">
+        <div className="wrap mo-ph">
+          <div className="mo-ph__head">
+            <h2 id="trajetoria-h">{t.journey.title}</h2>
+            <p>{c.journeyLead}</p>
+          </div>
+          <ol className="mo-ph__list">
+            {t.journey.items.map((item, i) => {
+              const photo = chapterPhotos[i % chapterPhotos.length];
+              return (
+                <li key={`${item.year}-${item.title}`} className="mo-ph__ch">
+                  <figure className="mo-ph__pic">
+                    <img src={`/img/a/${photo.file}-1600.webp`} srcSet={srcSet(photo.file)} sizes="100vw" alt={photo.alt[locale]} width={photo.w} height={photo.h} loading="lazy" style={{ objectPosition: photo.pos }} />
+                  </figure>
+                  <h3>
+                    {item.year}: {item.title}
+                  </h3>
+                  <p>{item.text}</p>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section" id="processo" aria-labelledby="processo-h">
+        <div className="wrap">
+          <div className="section-head">
+            <h2 id="processo-h">{t.about.processTitle}</h2>
+          </div>
+          <ol className="rows process-rows">
             {t.about.process.map((step, i) => (
-              <li key={step.title} className="grid grid-cols-[3.5rem_1fr] gap-4 border-t border-[var(--jv-border)] py-5 last:border-b">
-                <span aria-hidden="true" className="font-[family-name:var(--jv-font-display)] text-3xl leading-none text-[var(--jv-accent)]">
-                  {String(i + 1).padStart(2, "0")}
+              <li key={step.title}>
+                <span className="rows__name">
+                  <span className="process-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                  {step.title}
+                  <small>{step.text}</small>
                 </span>
-                <div className="flex flex-col gap-1">
-                  <p className="font-bold text-[var(--jv-fg)]">{step.title}</p>
-                  <p className="leading-relaxed text-[var(--jv-muted)]">{step.text}</p>
-                </div>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section id="trajetoria" aria-labelledby="trajetoria-title" className={block}>
-        <div className={`${container} grid gap-14 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]`}>
-          <div className="flex flex-col gap-8">
-            <SectionTitle id="trajetoria-title" eyebrow={t.journey.eyebrow}>{t.journey.title}</SectionTitle>
-            <ol className="flex flex-col">
-              {t.journey.items.map((item) => (
-                <li key={`${item.year}-${item.title}`} className="grid gap-2 border-t border-[var(--jv-border)] py-5 last:border-b md:grid-cols-[8rem_1fr] md:gap-6">
-                  <span className="font-[family-name:var(--jv-font-mono)] text-sm text-[var(--jv-accent)]">{item.year}</span>
-                  <div className="flex flex-col gap-1">
-                    <p className="font-bold">{item.title}</p>
-                    <p className="leading-relaxed text-[var(--jv-muted)]">{item.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-          <div className="jv flex flex-col gap-6 rounded-lg bg-[var(--jv-raised)] p-8 text-[var(--jv-fg)] lg:self-start" data-jv-theme="dark">
-            <h2 className="font-[family-name:var(--jv-font-display)] text-3xl uppercase">{t.journey.liveTitle}</h2>
-            <ul className="flex flex-col">
+      <section className="section" id="no-ar" aria-labelledby="no-ar-h">
+        <div className="wrap grid grid--top">
+          <div className="span-6 stack-6">
+            <div className="section-head">
+              <h2 id="no-ar-h">
+                {c.products} <span className="muted">{c.productsMuted}</span>
+              </h2>
+            </div>
+            <ul className="rows">
               {liveProducts.map((product) => (
-                <li key={product.name} className="border-t border-[var(--jv-border)] first:border-t-0">
-                  <a href={product.href} target="_blank" rel="noopener noreferrer" className="flex min-h-[52px] items-center justify-between gap-4 font-bold hover:underline">
+                <li key={product.name}>
+                  <a className="rows__name live-link" href={product.href} target="_blank" rel="noopener noreferrer">
                     {product.name}
-                    <span aria-hidden="true">↗</span>
                     <span className="sr-only"> ({newTab})</span>
                   </a>
+                  <span className="rows__value" aria-hidden="true">↗</span>
                 </li>
               ))}
             </ul>
           </div>
-        </div>
-      </section>
-
-      <section aria-labelledby="ferramentas-title" className={block}>
-        <div className={`${container} flex flex-col gap-6 md:flex-row md:items-center md:gap-12`}>
-          <div className="shrink-0">
-            <p className="font-[family-name:var(--jv-font-mono)] text-xs tracking-[0.18em] text-[var(--jv-muted)] uppercase">{t.tools.eyebrow}</p>
-            <h2 id="ferramentas-title" className="font-[family-name:var(--jv-font-display)] text-2xl uppercase">{t.tools.title}</h2>
+          <div className="span-5 start-8 stack-6">
+            <p className="t-label">{c.toolsLabel}</p>
+            <ul className="tool-list">
+              {tools.map((tool) => {
+                const icon = toolIcon(tool);
+                return (
+                  <li key={tool}>
+                    {icon && (
+                      <span className="ic-tile ic-tile--40" aria-hidden="true">
+                        <img className={`ic${tool === "GitHub" ? " ic-ink" : ""}`} src={icon} alt="" width={24} height={24} />
+                      </span>
+                    )}
+                    {tool}
+                  </li>
+                );
+              })}
+            </ul>
           </div>
-          <ul className="flex flex-wrap gap-x-8 gap-y-3 font-[family-name:var(--jv-font-display)] text-2xl text-[var(--jv-muted)] uppercase">
-            {tools.map((tool) => (
-              <li key={tool}>{tool}</li>
-            ))}
-          </ul>
         </div>
       </section>
     </>
