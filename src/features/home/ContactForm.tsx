@@ -22,7 +22,7 @@ export default function ContactForm({ copy }: { copy: HomeCopy["contact"]["form"
 
   const error = (name: "name" | "email" | "message") =>
     state.fieldErrors?.[name] ? (
-      <p id={`jv-${name}-error`} role="alert" className="text-sm text-[var(--jv-fg)] underline decoration-[var(--jv-accent)]">
+      <p id={`cf-${name}-error`} role="alert" className="text-sm text-[var(--jv-fg)] underline decoration-[var(--jv-accent)]">
         {state.fieldErrors[name]}
       </p>
     ) : null;
@@ -36,18 +36,18 @@ export default function ContactForm({ copy }: { copy: HomeCopy["contact"]["form"
         </label>
       </div>
       <div className="flex flex-col gap-2">
-        <label htmlFor="jv-name" className="text-sm font-bold text-[var(--jv-fg)]">{copy.name}</label>
-        <input id="jv-name" name="name" required autoComplete="name" className={field} aria-invalid={Boolean(state.fieldErrors?.name)} aria-describedby={state.fieldErrors?.name ? "jv-name-error" : undefined} />
+        <label htmlFor="cf-name" className="text-sm font-bold text-[var(--jv-fg)]">{copy.name}</label>
+        <input id="cf-name" name="name" required autoComplete="name" className={field} aria-invalid={Boolean(state.fieldErrors?.name)} aria-describedby={state.fieldErrors?.name ? "cf-name-error" : undefined} />
         {error("name")}
       </div>
       <div className="flex flex-col gap-2">
-        <label htmlFor="jv-email" className="text-sm font-bold text-[var(--jv-fg)]">{copy.email}</label>
-        <input id="jv-email" name="email" type="email" required autoComplete="email" className={field} aria-invalid={Boolean(state.fieldErrors?.email)} aria-describedby={state.fieldErrors?.email ? "jv-email-error" : undefined} />
+        <label htmlFor="cf-email" className="text-sm font-bold text-[var(--jv-fg)]">{copy.email}</label>
+        <input id="cf-email" name="email" type="email" required autoComplete="email" className={field} aria-invalid={Boolean(state.fieldErrors?.email)} aria-describedby={state.fieldErrors?.email ? "cf-email-error" : undefined} />
         {error("email")}
       </div>
       <div className="flex flex-col gap-2">
-        <label htmlFor="jv-message" className="text-sm font-bold text-[var(--jv-fg)]">{copy.message}</label>
-        <textarea id="jv-message" name="message" required rows={5} className={field} aria-invalid={Boolean(state.fieldErrors?.message)} aria-describedby={state.fieldErrors?.message ? "jv-message-error" : undefined} />
+        <label htmlFor="cf-message" className="text-sm font-bold text-[var(--jv-fg)]">{copy.message}</label>
+        <textarea id="cf-message" name="message" required rows={5} className={field} aria-invalid={Boolean(state.fieldErrors?.message)} aria-describedby={state.fieldErrors?.message ? "cf-message-error" : undefined} />
         {error("message")}
       </div>
       {state.status === "error" && state.message && (

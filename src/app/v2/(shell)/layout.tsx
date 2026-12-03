@@ -1,11 +1,10 @@
 import type { ReactNode } from "react";
-import V2LayoutShell from "../../../features/v2/layout-shell";
+import SiteShell from "../../../features/site/SiteShell";
 
-export default function V2Layout({ children }: { children: ReactNode }) {
+export default function SiteLayout({ children }: { children: ReactNode }) {
   return (
-    <V2LayoutShell locale="pt-BR" prefixed={false}>
+    <SiteShell locale="pt-BR" prefixed={false}>
       {children}
-    </V2LayoutShell>
+    </SiteShell>
   );
 }
-

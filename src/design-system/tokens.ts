@@ -100,8 +100,9 @@ export function themeToCss(theme: Theme): string {
  */
 export function tokensStylesheet(): string {
   return [
-    `.jv { ${themeToCss(themes.light)} color-scheme: light; }`,
-    `.dark .jv, .jv[data-jv-theme="dark"] { ${themeToCss(themes.dark)} color-scheme: dark; }`,
+    // `body:has(.jv-site)` reaches portals (the command palette) rendered outside the page tree.
+    `.jv, body:has(.jv-site) { ${themeToCss(themes.light)} color-scheme: light; }`,
+    `.dark .jv, .dark body:has(.jv-site), .jv[data-jv-theme="dark"] { ${themeToCss(themes.dark)} color-scheme: dark; }`,
     `.jv[data-jv-theme="light"] { ${themeToCss(themes.light)} color-scheme: light; }`,
   ].join("\n");
 }

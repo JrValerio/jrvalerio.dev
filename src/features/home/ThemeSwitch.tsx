@@ -17,7 +17,7 @@ export default function ThemeSwitch({ label, light, dark }: Props) {
   const current = hydrated ? resolvedTheme : undefined;
 
   const option = (value: "light" | "dark", text: string) => (
-    <label className="relative inline-flex min-h-[36px] cursor-pointer items-center rounded-full px-3 text-xs font-bold text-[var(--jv-fg)] has-[:checked]:bg-[var(--jv-cta-bg)] has-[:checked]:text-[var(--jv-cta-fg)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-[var(--jv-accent)]">
+    <label className="relative inline-flex min-h-[44px] cursor-pointer items-center rounded-full px-3 text-xs font-bold text-[var(--jv-fg)] has-[:checked]:bg-[var(--jv-cta-bg)] has-[:checked]:text-[var(--jv-cta-fg)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-[var(--jv-accent)]">
       <input
         type="radio"
         name="jv-theme"
