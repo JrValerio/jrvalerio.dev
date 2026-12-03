@@ -6,17 +6,10 @@ This repository is not only a website. It is an **engineering documentation arti
 
 ## Overview
 
-Main public sections:
+Pages (one shell, see [ADR-005](docs/adr/ADR-005-multipage-site.md)):
 
-- Home
-- Projects (technical case studies)
-- Archive
-- Architecture
-- Engineering Decisions
-- Metrics
-- Principles
-- About
-- Contact
+- Primary nav: Home, Projects (with case studies), About (process, journey, live products), Engineering Decisions, Contact
+- Footer: Architecture, Metrics, Principles, Archive
 
 The portfolio is implemented in a hybrid migration model (`pages` + `app`) with the main experience in `/v2`.
 
@@ -61,6 +54,7 @@ Architecture decisions are documented in [`docs/adr`](docs/adr):
 - [`ADR-002-case-study-domain.md`](docs/adr/ADR-002-case-study-domain.md)
 - [`ADR-003-analytics-observability.md`](docs/adr/ADR-003-analytics-observability.md)
 - [`ADR-004-i18n-routing.md`](docs/adr/ADR-004-i18n-routing.md)
+- [`ADR-005-multipage-site.md`](docs/adr/ADR-005-multipage-site.md)
 
 ## EcoVoz Strategy Docs
 
