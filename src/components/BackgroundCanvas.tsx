@@ -54,6 +54,7 @@ const fragmentShader = `
   uniform vec2 uResolution;
   uniform float uDark;
   uniform float uPixelRatio;
+  uniform float uReveal;
   varying vec2 vUv;
 
   mat2 rotate2d(float angle) {
@@ -120,7 +121,7 @@ const fragmentShader = `
         float keep = step(1.0 - density * 0.95, activation);
         vec2 point = offset + jitter - local;
         float dist = length(point);
-        float dot = smoothstep(radius, radius * 0.18, dist);
+        float dot = (1.0 - smoothstep(radius * 0.18, radius, dist));
         layer = max(layer, dot * keep);
       }
     }
@@ -136,8 +137,8 @@ const fragmentShader = `
     vec2 orbitCenter = vec2(0.12, 0.04);
     vec2 centered = p - orbitCenter;
     float radius = length(centered);
-    float vortexMask = smoothstep(1.2, 0.1, radius);
-    float orbitAngle = t * 1.85;
+    float vortexMask = (1.0 - smoothstep(0.1, 1.2, radius));
+    float orbitAngle = t * 0.78;
     float swirlAngle = orbitAngle * (0.2 + vortexMask * 1.35);
     vec2 tangent = vec2(-centered.y, centered.x) / max(radius, 0.001);
     vec2 orbitOffset = vec2(cos(orbitAngle), sin(orbitAngle)) * vec2(0.03, 0.02);
@@ -156,29 +157,41 @@ const fragmentShader = `
 
     vec2 fieldUv = rotatedField + orbitOffset + vortexOffset + (warpA - 0.5) * 0.28 + (warpB - 0.5) * 0.12;
 
-    vec2 rightArcPosition = (fieldUv - vec2(0.46, -0.1)) * vec2(0.84, 1.3);
-    float rightArc = 1.0 - smoothstep(0.54, 1.16, length(rightArcPosition));
-
-    vec2 leftMassPosition = (fieldUv - vec2(-0.34, 0.22)) * vec2(1.14, 0.92);
-    float leftMass = 1.0 - smoothstep(0.16, 0.82, length(leftMassPosition));
+    // Curved arms advance with distance from the core. Angular gaps and
+    // unequal widths keep the dust from closing into concentric bands.
+    vec2 armSpace = fieldUv * vec2(0.84, 1.14);
+    float armRadius = length(armSpace);
+    float angle = atan(armSpace.y, armSpace.x + 0.00001);
+    float bend = 4.5 + 0.64 * sin(t * 0.94);
+    float phase = angle - armRadius * bend + 0.38 * sin(angle * 3.0 - t * 0.8);
+    float armA = smoothstep(0.12, 0.9, cos(phase));
+    float armB = smoothstep(0.05, 0.88, cos(phase + 2.62)) * 0.69;
+    float brokenA = mix(0.22, 1.0, smoothstep(-0.6, 0.65, cos(angle + 1.16)));
+    float brokenB = mix(0.25, 1.0, smoothstep(-0.6, 0.65, cos(angle - 2.26)));
+    float envelope = smoothstep(0.07, 0.24, armRadius) *
+      (1.0 - smoothstep(0.54, 0.98, armRadius));
+    float arms = max(armA * brokenA, armB * brokenB) * envelope;
 
     float field = fbm(fieldUv * 1.95 + vec2(2.7, 0.6));
     float detail = fbm(fieldUv * 3.1 + vec2(9.4, 3.1));
-
-    float mass = max(rightArc * 0.95, leftMass * 0.82);
-    float density = smoothstep(0.34, 0.82, field * 0.74 + detail * 0.22 + mass * 0.9);
+    float density = smoothstep(0.27, 0.86, field * 0.67 + detail * 0.18 + arms * 0.89);
 
     float calmCenter = 1.0 - smoothstep(0.0, 0.48, length((p - orbitCenter) * vec2(0.82, 1.0)));
     density *= 1.0 - calmCenter * 0.58;
     density = clamp(density, 0.0, 1.0);
 
     vec2 pixel = gl_FragCoord.xy / uPixelRatio;
-    float particlesNear = particleLayer(pixel, density, 4.2, 0.26, 0.0);
-    float particlesFar = particleLayer(pixel + vec2(37.0, 19.0), density * 0.72, 7.8, 0.18, 13.0) * 0.38;
+    vec2 pixelCenter = uResolution * vec2(0.56, 0.54);
+    vec2 relativePixel = pixel - pixelCenter;
+    float angularDrift = t * 0.42 + sin(t * 1.8) * 0.035;
+    vec2 nearOrbit = rotate2d(angularDrift) * relativePixel + pixelCenter;
+    vec2 farOrbit = rotate2d(angularDrift * 0.49) * relativePixel + pixelCenter;
+    float particlesNear = particleLayer(nearOrbit, density, 4.2, 0.26, 0.0);
+    float particlesFar = particleLayer(farOrbit + vec2(37.0, 19.0), 0.14 + density * 0.55, 7.8, 0.18, 13.0) * 0.4;
     float particles = particlesNear + particlesFar;
 
-    float haze = density * smoothstep(0.28, 0.82, field) * 0.06;
-    float depthFade = smoothstep(1.2, 0.2, length(p));
+    float haze = arms * smoothstep(0.28, 0.82, field) * 0.032;
+    float depthFade = (1.0 - smoothstep(0.2, 1.2, length(p)));
 
     vec3 lightBase = vec3(0.94, 0.94, 0.93);
     vec3 darkBase = vec3(0.04, 0.04, 0.05);
@@ -188,7 +201,8 @@ const fragmentShader = `
     vec3 background = mix(lightBase, darkBase, uDark);
     vec3 dotColor = mix(lightDots, darkDots, uDark);
 
-    float particleAlpha = mix(0.08, 0.64, density) * particles * depthFade;
+    float textSpace = 1.0 - smoothstep(0.45, 1.15, length(p / vec2(0.52, 0.28)));
+    float particleAlpha = mix(0.11, 0.73, density) * particles * depthFade * uReveal * mix(1.0, 0.38, textSpace);
     vec3 color = mix(background, dotColor, particleAlpha + haze);
 
     gl_FragColor = vec4(color, 1.0);
@@ -208,6 +222,7 @@ function ShaderPlane({
       uResolution: { value: new THREE.Vector2(0, 0) },
       uDark: { value: 0 },
       uPixelRatio: { value: 1 },
+      uReveal: { value: 0.88 },
     }),
     []
   );
@@ -217,9 +232,12 @@ function ShaderPlane({
 
     const material = meshRef.current.material as THREE.ShaderMaterial;
     if (!prefersReducedMotion) {
-      elapsedRef.current += Math.max(0, Math.min(delta, 0.05));
+      elapsedRef.current += Math.max(0, Math.min(delta, 0.12));
     }
-    material.uniforms.uTime.value = prefersReducedMotion ? 0 : elapsedRef.current * 0.045;
+    material.uniforms.uTime.value = prefersReducedMotion ? 0 : elapsedRef.current * 0.52;
+    material.uniforms.uReveal.value = prefersReducedMotion
+      ? 0.85
+      : 0.88 + 0.12 * Math.min(elapsedRef.current / 0.5, 1);
     material.uniforms.uPixelRatio.value = state.gl.getPixelRatio();
     material.uniforms.uResolution.value.set(state.size.width, state.size.height);
     material.uniforms.uDark.value = isDark ? 1 : 0;
