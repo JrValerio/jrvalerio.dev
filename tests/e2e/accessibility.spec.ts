@@ -4,9 +4,7 @@ import { expect, test } from "@playwright/test";
 // axe-core rules that are intentionally relaxed for this project:
 // - "color-contrast": skipped — custom CSS variables require a real browser paint to
 //   evaluate correctly; local axe often false-positive on --jr-muted against backgrounds.
-// - "landmark-unique": skipped — Next.js App Router may render duplicate <main> during
-//   route transitions; this is benign.
-const DISABLED_RULES = ["color-contrast", "landmark-unique"];
+const DISABLED_RULES = ["color-contrast"];
 
 test.describe("Accessibility (axe-core)", () => {
   test("every page has exactly one h1", async ({ page }) => {
@@ -28,6 +26,7 @@ test.describe("Accessibility (axe-core)", () => {
 
     for (const route of routes) {
       await page.goto(route, { waitUntil: "networkidle" });
+      await expect(page.getByRole("main"), `Route ${route} should have one main landmark`).toHaveCount(1);
       const h1Count = await page.locator("h1").count();
 
       expect(h1Count, `Route ${route} should have exactly one h1`).toBe(1);

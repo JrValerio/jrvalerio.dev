@@ -15,8 +15,8 @@ export default function V2HomePage() {
   const messages = getV2Messages("pt-BR");
 
   return (
-    <main className="jr-home-main" aria-label={messages.hero.ariaLabel}>
+    <section className="jr-home-main" aria-label={messages.hero.ariaLabel}>
       <Hero locale="pt-BR" prefixed={false} />
-    </main>
+    </section>
   );
 }

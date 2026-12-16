@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Menu, Search, X } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const SHELL_SCROLL_CONTAINER_ID = "ContentScroll";
 
@@ -29,6 +29,7 @@ export default function ShellHeaderNav({
 }: ShellHeaderNavProps) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   const normalizePath = (value: string) => {
     if (value.length > 1 && value.endsWith("/")) {
@@ -60,6 +61,7 @@ export default function ShellHeaderNav({
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setOpen(false);
+        toggleRef.current?.focus();
       }
     };
 
@@ -117,6 +119,7 @@ export default function ShellHeaderNav({
       <button
         type="button"
         className="ml-4 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--jr-border)] text-[var(--jr-muted)] transition-colors hover:border-[var(--jr-border-strong)] hover:text-[var(--jr-text)] lg:hidden"
+        ref={toggleRef}
         aria-expanded={open}
         aria-controls="jr-mobile-nav"
         aria-label={open ? closeMenuLabel : openMenuLabel}
@@ -127,6 +130,8 @@ export default function ShellHeaderNav({
 
       <div
         id="jr-mobile-nav"
+        inert={!open}
+        aria-hidden={!open}
         className={`jr-shell-mobile-panel lg:hidden ${open ? "is-open" : ""}`}
       >
         <nav className="grid gap-1.5" aria-label={navAriaLabel}>
