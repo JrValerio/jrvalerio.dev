@@ -9,7 +9,7 @@ type BackgroundCanvasProps = {
 };
 
 function usePrefersReducedMotion() {
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(true);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -28,6 +28,19 @@ function usePrefersReducedMotion() {
   return prefersReducedMotion;
 }
 
+function usePageVisibility() {
+  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    const sync = () => setVisible(!document.hidden);
+    sync();
+    document.addEventListener("visibilitychange", sync);
+    return () => document.removeEventListener("visibilitychange", sync);
+  }, []);
+
+  return visible;
+}
+
 const vertexShader = `
   varying vec2 vUv;
   void main() {
@@ -40,6 +53,7 @@ const fragmentShader = `
   uniform float uTime;
   uniform vec2 uResolution;
   uniform float uDark;
+  uniform float uPixelRatio;
   varying vec2 vUv;
 
   mat2 rotate2d(float angle) {
@@ -158,8 +172,9 @@ const fragmentShader = `
     density *= 1.0 - calmCenter * 0.58;
     density = clamp(density, 0.0, 1.0);
 
-    float particlesNear = particleLayer(gl_FragCoord.xy, density, 4.2, 0.26, 0.0);
-    float particlesFar = particleLayer(gl_FragCoord.xy + vec2(37.0, 19.0), density * 0.72, 7.8, 0.18, 13.0) * 0.38;
+    vec2 pixel = gl_FragCoord.xy / uPixelRatio;
+    float particlesNear = particleLayer(pixel, density, 4.2, 0.26, 0.0);
+    float particlesFar = particleLayer(pixel + vec2(37.0, 19.0), density * 0.72, 7.8, 0.18, 13.0) * 0.38;
     float particles = particlesNear + particlesFar;
 
     float haze = density * smoothstep(0.28, 0.82, field) * 0.06;
@@ -185,23 +200,27 @@ function ShaderPlane({
   prefersReducedMotion = false,
 }: BackgroundCanvasProps & { prefersReducedMotion?: boolean }) {
   const meshRef = useRef<THREE.Mesh>(null);
+  const elapsedRef = useRef(0);
 
   const uniforms = useMemo(
     () => ({
       uTime: { value: 0 },
       uResolution: { value: new THREE.Vector2(0, 0) },
       uDark: { value: 0 },
+      uPixelRatio: { value: 1 },
     }),
     []
   );
 
-  useFrame((state) => {
+  useFrame((state, delta) => {
     if (!meshRef.current) return;
 
     const material = meshRef.current.material as THREE.ShaderMaterial;
-    material.uniforms.uTime.value = prefersReducedMotion
-      ? 0
-      : state.clock.getElapsedTime() * 0.045;
+    if (!prefersReducedMotion) {
+      elapsedRef.current += Math.max(0, Math.min(delta, 0.05));
+    }
+    material.uniforms.uTime.value = prefersReducedMotion ? 0 : elapsedRef.current * 0.045;
+    material.uniforms.uPixelRatio.value = state.gl.getPixelRatio();
     material.uniforms.uResolution.value.set(state.size.width, state.size.height);
     material.uniforms.uDark.value = isDark ? 1 : 0;
   });
@@ -221,13 +240,14 @@ function ShaderPlane({
 
 export default function BackgroundCanvas({ isDark = false }: BackgroundCanvasProps) {
   const prefersReducedMotion = usePrefersReducedMotion();
+  const visible = usePageVisibility();
 
   return (
     <div className="absolute inset-0 pointer-events-none">
       <Canvas
         camera={{ position: [0, 0, 1] }}
         dpr={[1, 1.2]}
-        frameloop={prefersReducedMotion ? "demand" : "always"}
+        frameloop={!visible || prefersReducedMotion ? "demand" : "always"}
         performance={{ min: 0.5 }}
         gl={{ alpha: true, antialias: false, powerPreference: "low-power" }}
         style={{ background: "transparent" }}

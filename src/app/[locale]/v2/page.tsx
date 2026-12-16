@@ -34,8 +34,8 @@ export default async function LocalizedHomePage({ params }: LocalizedHomePagePro
   const messages = getV2Messages(locale);
 
   return (
-    <main className="jr-home-main" aria-label={messages.hero.ariaLabel}>
+    <section className="jr-home-main" aria-label={messages.hero.ariaLabel}>
       <Hero locale={locale} prefixed />
-    </main>
+    </section>
   );
 }
