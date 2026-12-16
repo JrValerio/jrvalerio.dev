@@ -140,12 +140,19 @@ describe("ShellHeaderNav — mobile menu toggle", () => {
     );
   });
 
-  it("closes the menu when Escape is pressed", async () => {
+  it("keeps the closed menu out of focus and restores focus on Escape", async () => {
     const user = userEvent.setup();
     mockPathname.mockReturnValue("/v2");
     render(<ShellHeaderNav {...DEFAULT_PROPS} />);
-    await user.click(screen.getByRole("button", { name: DEFAULT_PROPS.openMenuLabel }));
+    const toggle = screen.getByRole("button", { name: DEFAULT_PROPS.openMenuLabel });
+    const panel = document.getElementById("jr-mobile-nav");
+    expect(panel).toHaveAttribute("inert");
+    await user.click(toggle);
+    expect(panel).not.toHaveAttribute("inert");
+    panel?.querySelector("a")?.focus();
     await user.keyboard("{Escape}");
+    expect(toggle).toHaveFocus();
+    expect(panel).toHaveAttribute("inert");
     expect(screen.getByRole("button", { name: DEFAULT_PROPS.openMenuLabel })).toHaveAttribute(
       "aria-expanded",
       "false",

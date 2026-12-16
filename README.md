@@ -83,7 +83,7 @@ EcoVoz strategy, roadmap, and governance documents live in [`docs/ecovoz`](docs/
 
 ## Tech stack
 
-- Next.js (App Router + Pages Router in migration)
+- Next.js (App Router), Node.js 24 LTS
 - React + TypeScript
 - Tailwind CSS
 - next-themes
@@ -95,7 +95,7 @@ EcoVoz strategy, roadmap, and governance documents live in [`docs/ecovoz`](docs/
 ## Local development
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
