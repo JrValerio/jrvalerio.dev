@@ -189,13 +189,13 @@ body {
 }
 
 .jr-webgl-background canvas {
-  opacity: 0.72;
-  filter: saturate(1) contrast(1);
+  /* Keep the full halo on the home while preserving reading contrast on
+     the portfolio's article, project and contact screens. */
+  opacity: 0.18;
 }
 
-.dark .jr-webgl-background canvas,
-html[data-theme="dark"] .jr-webgl-background canvas {
-  opacity: 0.72;
+.jr-theme--framed:has(.jr-home-main) .jr-webgl-background canvas {
+  opacity: 0.92;
 }
 
 #Frame {
