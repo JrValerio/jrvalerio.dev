@@ -1,0 +1,68 @@
+---
+id: ADR-006
+title: "Estratégia de testes — Vitest, Playwright e Lighthouse CI"
+date: 2026-05-27
+status: accepted
+tags: [testes, qualidade, ci, lighthouse, playwright, vitest]
+summary: "Adotar três camadas de testes: componentes com Vitest e Testing Library, jornadas E2E com Playwright e limites de desempenho e acessibilidade com Lighthouse CI."
+---
+
+## Contexto
+
+A fase 1 aposentou o Pages Router e nove dependências legadas. Naquela data, havia uma única estrutura App Router, sem testes de componentes, cobertura E2E ou limites Lighthouse automatizados. O CI realizava lint, tipagem, testes unitários (dois arquivos, sete asserções), build e duas verificações de tamanho de bundle.
+
+Um portfólio precisa demonstrar qualidade técnica e oferecer uma experiência útil para recrutadores. Sem cobertura e contratos mensuráveis de desempenho e acessibilidade, ambas ficam comprometidas.
+
+## Decisão
+
+Adicionar em sequência três camadas de qualidade.
+
+### Camada 1 — Lighthouse CI (fase 2a)
+
+Executar Lighthouse no build de produção (npm run build e npm run start), em um job dedicado após quality. Configuração: .lighthouserc.js. Rota: /v2, com o fundo WebGL existente na época.
+
+- Desempenho: aviso a partir de 0,55, referência de 0,60–0,63 medida em CPU 4× mais lenta.
+- Acessibilidade: erro abaixo de 0,95, importante para o estudo de caso EcoVoz.
+- SEO: erro abaixo de 0,95, metadados e imagens OG.
+- Boas práticas: erro abaixo de 0,90, evitando falsos negativos do HTTPS em localhost.
+
+Medições de 27/05/2026: TBT de 980–1180 ms, com execução do Three.js e inicialização WebGL (tarefa longa de 655 ms). LCP de 4–9 s: a opacidade zero excluía o resumo do hero; ao removê-la, o resumo voltou a ser candidato. A análise de 29/05 mostrou que os chunks do Three.js disparavam tarefas longas (629 ms a 4930 ms e 235 ms a 5844 ms), recompondo a página e atualizando o registro do LCP. A fonte já usava next/font/google.
+
+Na fase 3.3, requestIdleCallback e IntersectionObserver apresentaram mediana 53 e intervalo 53–72 em três testes. A tarefa longa ocorreu perto de 5250 ms. Em CPU simulada 4× mais lenta, a execução durava 4–5 s; a variância estava associada ao FCP e à janela de LCP. Em produção, a expectativa era execução de cerca de 1 s e desempenho acima de 85, estimativa não comprovada.
+
+Manteve-se IntersectionObserver para evitar cerca de 600 kB de Three.js para visitantes que saem cedo. O limite 0,55 evitava falsos positivos da simulação; elevar para 0,70 exigia uma medição representativa em URL publicada.
+
+Detecção do servidor pronto: startServerReadyPattern "Ready in", estável para as versões da época.
+
+### Camada 2 — Componentes (fase 2b)
+
+Usar Vitest, Testing Library, user-event e happy-dom em Hero, ProjectCard, CommandPalette, navegação do shell e roteamento de idiomas. Meta histórica: ao menos 40 asserções, partindo de sete.
+
+### Camada 3 — Jornadas E2E (fase 2c)
+
+Instalar Playwright e axe-core. Cobrir:
+
+- Navegação: home, projetos, caso EcoVoz e retorno.
+- Troca de idioma: prefixo da URL e conteúdo.
+- Paleta de comandos: Ctrl+K, busca e Escape.
+- Tema: persistência por cookie durante navegação.
+- Contato: href e target corretos.
+- Acessibilidade: axe-core em home, projetos e EcoVoz.
+- Sitemap e robots: HTTP 200.
+- Imagem OG: /api/og com tipo de conteúdo de imagem.
+
+## Consequências
+
+- CI evolui de sete para onze etapas, com Lighthouse, componentes e Playwright.
+- Desempenho Lighthouse era somente aviso. A retirada ou carga tardia de WebGL permitiria revisar o limite.
+- Uma execução Lighthouse equilibrava velocidade e confiança; três seriam preferíveis em equipe.
+- temporary-public-storage disponibilizava relatórios de CI sem servidor próprio.
+- Playwright adicionava cerca de cinco minutos; Chromium apenas ajudava a manter CI abaixo de dez minutos.
+
+## Alternativas consideradas
+
+- Somente Vitest: não detectaria problemas de roteamento, troca de idioma ou acessibilidade que aparecem no navegador.
+- Jest: troca sem benefício significativo, pois já se usava Vitest.
+- Cypress: Playwright oferecia integração com App Router, TypeScript e axe-core.
+
+Registro histórico: os valores de desempenho, versões e critérios acima pertencem às medições de maio de 2026. A versão atual usa Canvas 2D e precisa de sua própria medição.

@@ -33,7 +33,7 @@ export default function CaseStudyViewTracker({
     onView: () => {
       trackCaseView({
         project_slug: project.slug,
-        project_category: project.category,
+        project_category: project.analyticsCategory,
         locale,
         session_id: sessionId,
         source: "case",
@@ -42,7 +42,7 @@ export default function CaseStudyViewTracker({
     onStart: () => {
       trackCaseReadStart({
         project_slug: project.slug,
-        project_category: project.category,
+        project_category: project.analyticsCategory,
         locale,
         session_id: sessionId,
         source: "case",
@@ -52,7 +52,7 @@ export default function CaseStudyViewTracker({
     onProgress: ({ depth, milestone }) => {
       trackCaseReadDepth({
         project_slug: project.slug,
-        project_category: project.category,
+        project_category: project.analyticsCategory,
         locale,
         session_id: sessionId,
         source: "case",
@@ -64,7 +64,7 @@ export default function CaseStudyViewTracker({
     onComplete: ({ depth }) => {
       trackCaseReadComplete({
         project_slug: project.slug,
-        project_category: project.category,
+        project_category: project.analyticsCategory,
         locale,
         session_id: sessionId,
         source: "case",
@@ -75,7 +75,7 @@ export default function CaseStudyViewTracker({
     onSectionView: (section) => {
       trackCaseSectionView({
         project_slug: project.slug,
-        project_category: project.category,
+        project_category: project.analyticsCategory,
         locale,
         session_id: sessionId,
         source: "case",

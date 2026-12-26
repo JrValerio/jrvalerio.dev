@@ -61,7 +61,7 @@ export default function ProjectCard({
           onClick={() =>
             trackEvent("case_study_open", {
               project_slug: project.slug,
-              project_category: project.category,
+              project_category: project.analyticsCategory,
               source: "list",
               locale,
             })
@@ -79,7 +79,7 @@ export default function ProjectCard({
             onClick={() =>
               trackEvent("project_live_click", {
                 project_slug: project.slug,
-                project_category: project.category,
+                project_category: project.analyticsCategory,
                 source: "list",
                 locale,
               })
@@ -98,7 +98,7 @@ export default function ProjectCard({
             onClick={() =>
               trackEvent("project_source_click", {
                 project_slug: project.slug,
-                project_category: project.category,
+                project_category: project.analyticsCategory,
                 source: "list",
                 locale,
               })

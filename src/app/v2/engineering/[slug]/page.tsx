@@ -15,7 +15,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: AdrPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const adr = getAdrBySlug(slug);
+  const adr = getAdrBySlug(slug, "pt-BR");
 
   if (!adr) {
     return { title: "ADR not found" };
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: AdrPageProps): Promise<Metada
 
 export default async function AdrPage({ params }: AdrPageProps) {
   const { slug } = await params;
-  const adr = getAdrBySlug(slug);
+  const adr = getAdrBySlug(slug, "pt-BR");
 
   if (!adr) {
     notFound();

@@ -1,0 +1,39 @@
+---
+id: ADR-004
+title: "Biblioteca de animaciones — motion (sucesora de framer-motion)"
+date: 2026-05-29
+status: accepted
+tags: [animación, rendimiento, accesibilidad, bundle]
+summary: "Adoptar motion v12 para animaciones bajo el pliegue y navegación. El hero usa CSS de transformación. En mayo de 2026, motion sobre el pliegue retrasó el LCP a 8–10 s."
+---
+
+## Contexto
+
+El shell V2 usaba revelado solo mediante CSS (.jr-reveal y .jr-reveal-delay-N), con opacidad cero en el estado inicial. Chrome excluía esos elementos del LCP y medía 4,5 s sobre el enlace de marca de 102×20 px en lugar del título del hero. La hipótesis inicial era reemplazar CSS por animaciones JavaScript con opacidad inicial 1.
+
+En las mediciones Lighthouse del 29/05/2026, quitar la opacidad cero restauró p.jr-hero-summary como candidato al LCP. Su retraso de renderizado fue de 4–9 s con CPU ralentizada 4×, con motion o CSS. El cuello de botella real era la inicialización de WebGL (tarea larga de unos 655 ms) y la recomposición. La opacidad cero lo ocultaba.
+
+Motion añadía estilos SSR iniciales inline (transform u opacity) y el LCP registraba el último repintado significativo. La carga tardía de domAnimation en 4G simulada retrasaba el LCP a 8–10 s, frente a 4–9 s de referencia CSS.
+
+El alcance correcto era CSS en el hero, motion en los revelados bajo el pliegue y transiciones de página.
+
+## Decisión
+
+Adoptar motion v12 para animaciones bajo el pliegue y navegación. La API pública es equivalente (AnimatePresence, motion.div, useReducedMotion y variantes), con mejor eliminación de código no utilizado según el análisis de la época.
+
+- Hero: CSS .jr-slide-in solo con transformación, sin estilos iniciales SSR que retrasen el LCP.
+- ProjectCard: motion whileInView bajo el pliegue.
+- layout-shell: AnimatePresence al cambiar de ruta, no en la carga inicial.
+- No usar motion en los elementos candidatos al LCP.
+- Consultar useReducedMotion y omitir animaciones cuando corresponda.
+- Usar viewport once: true. Valores amount: 0,1 se activa casi de inmediato; 0,3 es el valor habitual para listas de tarjetas verificado en Playwright; 0,5 para bloques grandes; 1,0 solo para énfasis.
+- Volver a medir el paquete al añadir motion a una ruta. En mayo, el hero medía 100,39 kB con límite de 105 kB; rutas con motion, unos 138–140 kB.
+
+## Consecuencias
+
+- El candidato del hero quedó elegible para LCP. En mayo, la recomposición de WebGL y los chunks de Three.js tardíos, cerca de 5 s en red simulada, explicaban el retraso de 4–9 s. La fuente ya usaba next/font/google.
+- Subir el umbral Lighthouse de rendimiento de 0,55 a 0,70 exigía reducir la tarea larga de inicialización de WebGL.
+- El bloque .jr-reveal se eliminó a favor de .jr-slide-in, con soporte de prefers-reduced-motion.
+- Medición del 29/05/2026: Next.js 15 separaba componentes cliente declarados en el layout cuando la ruta no los importaba; PageTransition con AnimatePresence y LazyMotion solo aparecía en rutas interactivas. El hero conservaba 100,39 kB. Medir, no asumir.
+
+Registro histórico: los valores y la arquitectura WebGL descritos corresponden a la investigación de mayo de 2026, no a la versión actual con Canvas 2D.

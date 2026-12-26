@@ -49,7 +49,7 @@ export default function ArchitectureContent({ locale, prefixed }: ArchitectureCo
         title={messages.architecture.c4Title}
         subtitle={messages.architecture.c4Subtitle}
       >
-        <EcoVozArchitecture />
+        <EcoVozArchitecture locale={locale} />
       </Section>
 
       <Section
@@ -60,7 +60,7 @@ export default function ArchitectureContent({ locale, prefixed }: ArchitectureCo
           {messages.architecture.requestFlow.map((step, index) => (
             <li
               key={`${index + 1}-${step}`}
-              className="rounded-lg border border-[var(--jr-border)] bg-[var(--jr-surface)] px-4 py-3 text-sm text-[var(--jr-text)]"
+              className="jr-detail-card px-4 py-3 text-sm text-[var(--jr-text)]"
             >
               <span className="mr-2 text-[var(--jr-accent)]">{String(index + 1).padStart(2, "0")}.</span>
               {step}

@@ -29,7 +29,7 @@ export async function generateMetadata({
 }: LocalizedAdrPageProps): Promise<Metadata> {
   const { locale: segment, slug } = await params;
   const locale = getLocaleFromSegment(segment as V2LocaleSegment);
-  const adr = getAdrBySlug(slug);
+  const adr = locale ? getAdrBySlug(slug, locale) : null;
 
   if (!locale || !adr) {
     return {};
@@ -49,7 +49,7 @@ export default async function LocalizedAdrPage({
 }: LocalizedAdrPageProps) {
   const { locale: segment, slug } = await params;
   const locale = getLocaleFromSegment(segment as V2LocaleSegment);
-  const adr = getAdrBySlug(slug);
+  const adr = locale ? getAdrBySlug(slug, locale) : null;
 
   if (!locale || !adr) {
     notFound();

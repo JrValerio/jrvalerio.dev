@@ -20,7 +20,7 @@ export default function Metrics({ metrics, labels }: MetricsProps) {
       {entries.map(([key, value]) => (
         <article
           key={key}
-          className="rounded-lg border border-[var(--jr-border)] bg-[var(--jr-surface)] px-4 py-4"
+          className="jr-detail-card px-4 py-4"
         >
           <p className="jr-meta">{labels[key]}</p>
           <p className="mt-2 text-lg font-semibold text-[var(--jr-text)]">{value}</p>

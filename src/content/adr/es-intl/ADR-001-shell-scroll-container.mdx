@@ -1,0 +1,22 @@
+---
+id: ADR-001
+date: 2026-03-06
+status: accepted
+title: "Estrategia del contenedor de desplazamiento"
+summary: "Mover el desplazamiento al contenedor interno estabiliza el marco, la cabecera y el área visible."
+tags: [arquitectura, diseño, desplazamiento]
+---
+
+## Contexto
+
+El shell enmarcado incorporó un límite visual fijo y una cabecera estable, pero el desplazamiento del cuerpo competía con ese diseño. Esto provocaba saltos en la cabecera, superposición del marco en páginas largas y comportamiento inconsistente en navegadores móviles con barras dinámicas.
+
+## Decisión
+
+Mover el desplazamiento a #ContentScroll dentro del shell V2. Mantener la cabecera fuera de la región desplazable, restablecer la posición al cambiar de ruta y medir la profundidad de desplazamiento en el contenedor interno, no en la ventana, cuando el shell esté montado.
+
+## Consecuencias
+
+- El marco funciona como shell de aplicación y no como decoración sobre el desplazamiento del cuerpo.
+- La restauración del desplazamiento y la telemetría deben apuntar explícitamente al contenedor.
+- El área visible en móviles es más predecible porque el shell controla el desplazamiento.

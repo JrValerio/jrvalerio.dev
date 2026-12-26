@@ -21,7 +21,7 @@ export default function Contact({ locale = "pt-BR" }: ContactProps) {
       <div className="grid gap-6 lg:grid-cols-[2fr,1fr]">
         <Card>
           <p className="jr-meta mb-5">{messages.contact.lead}</p>
-          <ContactForm />
+          <ContactForm locale={locale} />
         </Card>
 
         <div className="flex flex-col gap-4">

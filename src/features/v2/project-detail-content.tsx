@@ -49,13 +49,13 @@ export default function ProjectDetailContent({
 
           <Metrics metrics={project.metrics} labels={messages.caseStudy.metricLabels} />
 
-          <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-xl border border-[var(--jr-border)]">
+          <div className={`relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-xl border border-[var(--jr-border)] ${project.cover.endsWith(".svg") ? "bg-[#0a0a0a]" : ""}`}>
             <Image
               src={project.cover}
               alt={`${messages.caseStudy.coverAltPrefix} ${project.title}`}
               fill
               priority
-              className="object-cover"
+              className={project.cover.endsWith(".svg") ? "object-contain" : "object-cover"}
               sizes="(max-width: 1024px) 100vw, 960px"
             />
           </div>
@@ -101,7 +101,7 @@ export default function ProjectDetailContent({
           {project.architecture.map((item) => (
             <article
               key={`${project.slug}-${item.layer}`}
-              className="rounded-lg border border-[var(--jr-border)] bg-[var(--jr-surface)] px-4 py-4"
+              className="jr-detail-card px-4 py-4"
             >
               <p className="jr-meta mb-2">{item.layer}</p>
               <p className="text-sm text-[var(--jr-text)]">{item.detail}</p>
@@ -110,7 +110,7 @@ export default function ProjectDetailContent({
         </div>
 
         {project.architectureDiagram ? (
-          <div className="mt-8 overflow-hidden rounded-xl border border-[var(--jr-border)] bg-[var(--jr-surface)] p-4">
+          <div className="mt-8 overflow-hidden jr-detail-card p-4">
             <Image
               src={project.architectureDiagram}
               alt={`${messages.caseStudy.architectureDiagramAltPrefix} ${project.title}`}
@@ -132,7 +132,7 @@ export default function ProjectDetailContent({
           {project.keyFeatures.map((feature) => (
             <li
               key={`${project.slug}-${feature}`}
-              className="rounded-lg border border-[var(--jr-border)] bg-[var(--jr-surface)] px-4 py-3 text-sm text-[var(--jr-text)]"
+              className="jr-detail-card px-4 py-3 text-sm text-[var(--jr-text)]"
             >
               {feature}
             </li>
@@ -150,7 +150,7 @@ export default function ProjectDetailContent({
           {project.technicalChallenges.map((challenge) => (
             <li
               key={`${project.slug}-${challenge}`}
-              className="rounded-lg border border-[var(--jr-border)] bg-[var(--jr-surface)] px-4 py-3 text-sm text-[var(--jr-text)]"
+              className="jr-detail-card px-4 py-3 text-sm text-[var(--jr-text)]"
             >
               {challenge}
             </li>
@@ -187,7 +187,7 @@ export default function ProjectDetailContent({
           {project.highlights.map((highlight) => (
             <li
               key={`${project.slug}-${highlight}`}
-              className="rounded-lg border border-[var(--jr-border)] bg-[var(--jr-surface)] px-4 py-3 text-sm text-[var(--jr-text)]"
+              className="jr-detail-card px-4 py-3 text-sm text-[var(--jr-text)]"
             >
               {highlight}
             </li>
@@ -205,7 +205,7 @@ export default function ProjectDetailContent({
           {project.nextIteration.map((item) => (
             <li
               key={`${project.slug}-next-${item}`}
-              className="rounded-lg border border-[var(--jr-border)] bg-[var(--jr-surface)] px-4 py-3 text-sm text-[var(--jr-text)]"
+              className="jr-detail-card px-4 py-3 text-sm text-[var(--jr-text)]"
             >
               {item}
             </li>
@@ -221,7 +221,7 @@ export default function ProjectDetailContent({
       >
         <ProjectOutboundLinks
           slug={project.slug}
-          category={project.category}
+          category={project.analyticsCategory}
           url={project.url}
           repo={project.repo}
           labels={messages.caseStudy}

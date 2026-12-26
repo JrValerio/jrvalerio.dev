@@ -1,0 +1,22 @@
+---
+id: ADR-001
+date: 2026-03-06
+status: accepted
+title: "Estratégia do contêiner de rolagem"
+summary: "Mover a rolagem para o contêiner interno do shell estabiliza a moldura, o cabeçalho e a área visível."
+tags: [arquitetura, layout, rolagem]
+---
+
+## Contexto
+
+O shell com moldura introduziu um limite visual fixo e um cabeçalho estável, mas a rolagem do corpo ainda competia com o layout. Isso causava tremores no cabeçalho, sobreposição da moldura em páginas longas e comportamento inconsistente em navegadores móveis com barras dinâmicas.
+
+## Decisão
+
+Mover a rolagem para #ContentScroll dentro do shell V2. Manter o cabeçalho fora da região rolável, reiniciar a posição ao trocar de rota e medir a profundidade de rolagem no contêiner interno, não na janela, quando o shell estiver montado.
+
+## Consequências
+
+- A moldura passa a funcionar como shell de aplicação, não como decoração sobre a rolagem do corpo.
+- A restauração da rolagem e a telemetria devem usar explicitamente o contêiner.
+- A área visível em celulares torna-se mais previsível porque a rolagem pertence ao shell.

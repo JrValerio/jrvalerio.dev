@@ -20,6 +20,8 @@ export async function generateMetadata({ params }: LocalizedHomePageProps): Prom
   if (!locale) return {};
 
   return {
+    title: "Amaro Junior",
+    description: getV2Messages(locale).hero.summary,
     alternates: {
       canonical: `/${segment}/v2`,
       languages: getLanguageAlternates("/v2"),

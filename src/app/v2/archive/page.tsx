@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Section from "../../../components/UI/Section";
-import { archivedProjects } from "../../../data/projects";
+import { getLocalizedArchivedProjects } from "../../../data/projects";
 import { getV2Messages, toLocalePath } from "../../../i18n/v2";
 
 export const dynamic = "force-static";
 
 export const metadata: Metadata = {
-  title: "Archive",
+  title: getV2Messages("pt-BR").nav.items.archive,
   description: "Projetos de estudo e iteracoes anteriores do portfolio.",
   alternates: {
     canonical: "/v2/archive",
@@ -26,7 +26,7 @@ export default function V2ArchivePage() {
       headingAs="h1"
     >
       <div className="grid gap-4 md:grid-cols-2">
-        {archivedProjects.map((project) => (
+        {getLocalizedArchivedProjects("pt-BR").map((project) => (
           <article key={project.slug} className="jr-surface-card p-6">
             <div className="mb-4 flex items-start justify-between gap-3">
               <div>

@@ -69,13 +69,13 @@ function getLocalizedBaseIndex(locale: V2Locale): Omit<SearchIndexItem, "path">[
         title: "EcoVoz",
         description: "Multimodal assistive communication platform.",
         group: "Project",
-        keywords: ["ecovoz", "accessibility", "next.js", "node.js", "websocket", "mediapipe"],
+        keywords: ["ecovoz", "accessibility", "react", "vite", "node.js", "mongodb", "mediapipe"],
       },
       {
         title: "Control Finance",
         description: "Personal finance management application.",
         group: "Project",
-        keywords: ["control finance", "fintech", "react", "tailwind"],
+        keywords: ["control finance", "fintech", "react", "tailwind", "postgresql", "expo"],
       },
       {
         title: "JR Minimal Portfolio",
@@ -152,13 +152,13 @@ function getLocalizedBaseIndex(locale: V2Locale): Omit<SearchIndexItem, "path">[
         title: "EcoVoz",
         description: "Plataforma multimodal de comunicacion asistiva.",
         group: "Project",
-        keywords: ["ecovoz", "accessibility", "next.js", "node.js", "websocket", "mediapipe"],
+        keywords: ["ecovoz", "accessibility", "react", "vite", "node.js", "mongodb", "mediapipe"],
       },
       {
         title: "Control Finance",
         description: "Aplicacion de gestion financiera personal.",
         group: "Project",
-        keywords: ["control finance", "fintech", "react", "tailwind"],
+        keywords: ["control finance", "fintech", "react", "tailwind", "postgresql", "expo"],
       },
       {
         title: "JR Minimal Portfolio",
@@ -177,7 +177,7 @@ function getLocalizedBaseIndex(locale: V2Locale): Omit<SearchIndexItem, "path">[
 
   return [
     {
-      title: "Home",
+      title: "Início",
       description: "Hub principal com projetos em destaque e links de engenharia.",
       group: "Page",
       keywords: ["home", "inicio", "hub", "portfolio"],
@@ -232,15 +232,15 @@ function getLocalizedBaseIndex(locale: V2Locale): Omit<SearchIndexItem, "path">[
     },
     {
       title: "EcoVoz",
-      description: "Plataforma multimodal de comunicacao assistiva.",
+      description: "Plataforma multimodal de comunicação assistiva.",
       group: "Project",
-      keywords: ["ecovoz", "accessibility", "next.js", "node.js", "websocket", "mediapipe"],
+      keywords: ["ecovoz", "accessibility", "react", "vite", "node.js", "mongodb", "mediapipe"],
     },
     {
       title: "Control Finance",
       description: "Aplicacao para gestao financeira pessoal.",
       group: "Project",
-      keywords: ["control finance", "fintech", "react", "tailwind"],
+      keywords: ["control finance", "fintech", "react", "tailwind", "postgresql", "expo"],
     },
     {
       title: "JR Minimal Portfolio",

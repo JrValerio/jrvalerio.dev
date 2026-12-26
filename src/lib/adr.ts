@@ -1,3 +1,4 @@
+import type { V2Locale } from "../i18n/v2";
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
@@ -119,7 +120,7 @@ function parseSectionBlocks(body: string): AdrSectionBlock[] {
     });
 }
 
-export const getAllAdrs = cache((): AdrDocument[] => {
+export const getAllAdrs = cache((locale: V2Locale = "en-GB"): AdrDocument[] => {
   if (!fs.existsSync(ADR_DIRECTORY)) {
     return [];
   }
@@ -128,7 +129,8 @@ export const getAllAdrs = cache((): AdrDocument[] => {
     .readdirSync(ADR_DIRECTORY)
     .filter((fileName) => /\.(md|mdx)$/.test(fileName))
     .map((fileName) => {
-      const filePath = path.join(ADR_DIRECTORY, fileName);
+      const localeDir = locale === "pt-BR" ? "pt-br" : locale === "es" ? "es-intl" : "";
+      const filePath = path.join(ADR_DIRECTORY, localeDir, fileName);
       const source = fs.readFileSync(filePath, "utf-8");
       const { data } = matter(source);
 
@@ -152,8 +154,8 @@ export const getAllAdrs = cache((): AdrDocument[] => {
     });
 });
 
-export const getAdrBySlug = cache((slug: string): AdrFullDocument | null => {
-  const adr = getAllAdrs().find((item) => item.slug === slug);
+export const getAdrBySlug = cache((slug: string, locale: V2Locale = "en-GB"): AdrFullDocument | null => {
+  const adr = getAllAdrs(locale).find((item) => item.slug === slug);
 
   if (!adr) {
     return null;
@@ -168,8 +170,8 @@ export const getAdrBySlug = cache((slug: string): AdrFullDocument | null => {
   };
 });
 
-export const getAdrReadingOrder = cache((): AdrDocument[] => {
-  return [...getAllAdrs()].sort((left, right) => {
+export const getAdrReadingOrder = cache((locale: V2Locale = "en-GB"): AdrDocument[] => {
+  return [...getAllAdrs(locale)].sort((left, right) => {
     const sequenceDifference = getAdrSequenceNumber(left.id) - getAdrSequenceNumber(right.id);
 
     if (sequenceDifference !== 0) {
@@ -184,8 +186,8 @@ export const getAdrReadingOrder = cache((): AdrDocument[] => {
   });
 });
 
-export const getAdrNavigation = cache((slug: string): AdrNavigation => {
-  const orderedAdrs = getAdrReadingOrder();
+export const getAdrNavigation = cache((slug: string, locale: V2Locale = "en-GB"): AdrNavigation => {
+  const orderedAdrs = getAdrReadingOrder(locale);
   const currentIndex = orderedAdrs.findIndex((adr) => adr.slug === slug);
 
   if (currentIndex === -1) {

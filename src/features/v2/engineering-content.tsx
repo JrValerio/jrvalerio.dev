@@ -30,7 +30,7 @@ function formatAdrDate(date: string, locale: V2Locale) {
 
 export default function EngineeringContent({ locale, prefixed }: EngineeringContentProps) {
   const messages = getV2Messages(locale);
-  const adrs = getAllAdrs();
+  const adrs = getAllAdrs(locale);
 
   return (
     <>
