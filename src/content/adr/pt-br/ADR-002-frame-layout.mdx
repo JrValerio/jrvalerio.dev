@@ -1,0 +1,22 @@
+---
+id: ADR-002
+date: 2026-03-06
+status: accepted
+title: "Estratégia de recuos da moldura"
+summary: "Aplicar recuos simétricos e uma variável de deslocamento do shell mantém a geometria consistente sem colidir com controles laterais."
+tags: [layout, sistema-de-design, shell]
+---
+
+## Contexto
+
+O portfólio V2 usa moldura fixa, controles laterais e uma página inicial orientada ao hero. Deslocamentos independentes e fixos causavam divergências entre shell, hero e moldura, especialmente quando cabeçalho e moldura estavam fora do conteúdo principal.
+
+## Decisão
+
+Introduzir uma variável compartilhada de deslocamento para o dimensionamento vertical e recuos explícitos à esquerda e à direita. Preservar o seletor de tema e mover a moldura para dentro, alinhando conteúdo, cabeçalho e borda na mesma caixa visual em desktop e mobile.
+
+## Consequências
+
+- A geometria da moldura é centralizada, sem duplicação nas regras de hero e shell.
+- O shell evolui sem reintroduzir transbordamento de 1–2 px por cálculos da área visível.
+- Recuos simétricos preservam o equilíbrio visual e protegem os controles laterais.

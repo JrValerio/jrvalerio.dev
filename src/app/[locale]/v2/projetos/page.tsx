@@ -24,6 +24,8 @@ export async function generateMetadata({
   if (!locale) return {};
 
   return {
+    title: getV2Messages(locale).work.allTitle,
+    description: getV2Messages(locale).work.allSubtitle,
     alternates: {
       canonical: `/${segment}/v2/projetos`,
     },

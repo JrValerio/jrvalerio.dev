@@ -1,0 +1,22 @@
+---
+id: ADR-003
+date: 2026-03-06
+status: accepted
+title: "Estratégia de navegação responsiva no cabeçalho"
+summary: "Separar a navegação em um componente cliente com menu mobile, link ativo e bloqueio de rolagem do shell, sem tornar todo o layout cliente."
+tags: [navegação, mobile, acessibilidade]
+---
+
+## Contexto
+
+O cabeçalho do shell funcionava bem em desktop, mas a navegação horizontal não se adaptava a telas menores. A correção precisava preservar a renderização no servidor do layout e adicionar interação ao menu mobile e à paleta de comandos.
+
+## Decisão
+
+Extrair a navegação do cabeçalho para um componente cliente dedicado. Adicionar um botão de menu abaixo do breakpoint de desktop, fechar o painel ao trocar de rota ou pressionar Escape, identificar o link ativo com aria-current e bloquear a rolagem do shell enquanto o menu está aberto.
+
+## Consequências
+
+- A navegação mobile fica isolada em um componente cliente dedicado, sem propagar estado ao shell inteiro.
+- Acessibilidade melhora com estado explícito, fechamento via teclado e semântica de rota ativa.
+- O shell mantém sua estrutura orientada ao servidor e oferece navegação responsiva.

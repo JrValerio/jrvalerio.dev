@@ -43,7 +43,7 @@ export default async function LocalizedProjectDetailPage({
 }: LocalizedProjectDetailPageProps) {
   const { locale: segment, slug } = await params;
   const locale = getLocaleFromSegment(segment as V2LocaleSegment);
-  const project = getProjectBySlug(slug);
+  const project = locale ? getProjectBySlug(slug, locale) : undefined;
   if (!locale || !project) notFound();
 
   const pagePath = `/${getSegmentFromLocale(locale)}/v2/projetos/${project.slug}`;

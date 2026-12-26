@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Section from "./UI/Section";
-import { projects } from "../data/projects";
+import { getLocalizedProjects } from "../data/projects";
 import ProjectCard from "./ProjectCard";
 import { getV2Messages, toLocalePath, type V2Locale } from "../i18n/v2";
 
@@ -22,6 +22,7 @@ export default function Work({
   prefixed = false,
 }: WorkProps) {
   const messages = getV2Messages(locale);
+  const projects = getLocalizedProjects(locale);
   const items = typeof limit === "number" ? projects.slice(0, limit) : projects;
   const showViewAll = typeof limit === "number" && projects.length > items.length;
   const sectionTitle = title ?? (limit ? messages.work.selectedTitle : messages.work.allTitle);

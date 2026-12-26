@@ -41,7 +41,7 @@ export default function PrinciplesContent({ locale, prefixed }: PrinciplesConten
           {messages.principles.influences.map((item) => (
             <article
               key={item}
-              className="rounded-lg border border-[var(--jr-border)] bg-[var(--jr-surface)] px-4 py-3 text-sm text-[var(--jr-text)]"
+              className="jr-detail-card px-4 py-3 text-sm text-[var(--jr-text)]"
             >
               {item}
             </article>

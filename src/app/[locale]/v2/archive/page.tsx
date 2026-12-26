@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Section from "../../../../components/UI/Section";
-import { archivedProjects } from "../../../../data/projects";
+import { getLocalizedArchivedProjects } from "../../../../data/projects";
 import {
   getLocaleFromSegment,
   getV2Messages,
@@ -24,6 +24,8 @@ export async function generateMetadata({
   if (!locale) return {};
 
   return {
+    title: getV2Messages(locale).nav.items.archive,
+    description: getV2Messages(locale).work.archiveLead,
     alternates: {
       canonical: `/${segment}/v2/archive`,
     },
@@ -44,7 +46,7 @@ export default async function LocalizedArchivePage({ params }: LocalizedArchiveP
       headingAs="h1"
     >
       <div className="grid gap-4 md:grid-cols-2">
-        {archivedProjects.map((project) => (
+        {getLocalizedArchivedProjects(locale).map((project) => (
           <article key={project.slug} className="jr-surface-card p-6">
             <div className="mb-4 flex items-start justify-between gap-3">
               <div>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import About from "../../../../components/About";
 import Stack from "../../../../components/Stack";
-import { getLocaleFromSegment, type V2LocaleSegment } from "../../../../i18n/v2";
+import { getLocaleFromSegment, getV2Messages, type V2LocaleSegment } from "../../../../i18n/v2";
 
 export const dynamic = "force-static";
 
@@ -16,6 +16,8 @@ export async function generateMetadata({ params }: LocalizedAboutPageProps): Pro
   if (!locale) return {};
 
   return {
+    title: getV2Messages(locale).about.title,
+    description: getV2Messages(locale).about.subtitle,
     alternates: {
       canonical: `/${segment}/v2/sobre`,
     },

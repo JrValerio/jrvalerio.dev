@@ -40,3 +40,20 @@ describe("projects domain", () => {
     expect(getProjectBySlug("missing-project")).toBeUndefined();
   });
 });
+
+it("has complete project translations without changing slugs or technology identities", async () => {
+  const { getLocalizedProjects, getLocalizedArchivedProjects } = await import("./projects");
+  const pt = getLocalizedProjects("pt-BR");
+  for (const locale of ["en-GB", "es"] as const) {
+    const translated = getLocalizedProjects(locale);
+    expect(translated.map((entry) => entry.slug)).toEqual(pt.map((entry) => entry.slug));
+    for (let index = 0; index < pt.length; index++) {
+      expect(translated[index].summary).not.toEqual(pt[index].summary);
+      expect(translated[index].challenge).not.toEqual(pt[index].challenge);
+      expect(translated[index].architecture.length).toEqual(pt[index].architecture.length);
+      expect(translated[index].stack).toEqual(pt[index].stack);
+    }
+    expect(getLocalizedArchivedProjects(locale).map((entry) => entry.slug)).toEqual(getLocalizedArchivedProjects("pt-BR").map((entry) => entry.slug));
+    expect(getLocalizedArchivedProjects(locale).map((entry) => entry.summary)).not.toEqual(getLocalizedArchivedProjects("pt-BR").map((entry) => entry.summary));
+  }
+});

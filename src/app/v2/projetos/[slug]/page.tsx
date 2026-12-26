@@ -19,7 +19,7 @@ export async function getProjectDetailMetadata(
   locale: V2Locale = "pt-BR",
   prefixed = false
 ): Promise<Metadata> {
-  const project = getProjectBySlug(slug);
+  const project = getProjectBySlug(slug, locale);
   const messages = getV2Messages(locale);
 
   if (!project) {

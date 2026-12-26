@@ -1,0 +1,22 @@
+---
+id: ADR-002
+date: 2026-03-06
+status: accepted
+title: "Estrategia de márgenes del marco"
+summary: "Aplicar márgenes simétricos y una variable de desplazamiento del shell conserva la geometría sin interferir con los controles laterales."
+tags: [diseño, sistema-de-diseño, shell]
+---
+
+## Contexto
+
+El portafolio V2 usa marco fijo, controles laterales y una página inicial centrada en el hero. Desplazamientos independientes y fijos causaban desajustes entre shell, hero y marco, especialmente cuando la cabecera y el marco estaban fuera del contenido principal.
+
+## Decisión
+
+Introducir una variable compartida de desplazamiento para el dimensionamiento vertical y márgenes explícitos a izquierda y derecha. Conservar el selector de tema y mover el marco hacia dentro, alineando contenido, cabecera y borde en la misma caja visual en escritorio y móvil.
+
+## Consecuencias
+
+- La geometría del marco se centraliza, sin duplicarla en las reglas de hero y shell.
+- El shell evoluciona sin reintroducir desbordamientos de 1–2 px por cálculos del área visible.
+- Los márgenes simétricos conservan el equilibrio visual y protegen los controles laterales.

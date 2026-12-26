@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import MetricsContent from "../../../../features/v2/metrics-content";
-import { getLocaleFromSegment, type V2LocaleSegment } from "../../../../i18n/v2";
+import { getLocaleFromSegment, getV2Messages, type V2LocaleSegment } from "../../../../i18n/v2";
 
 export const dynamic = "force-static";
 
@@ -17,6 +17,8 @@ export async function generateMetadata({
   if (!locale) return {};
 
   return {
+    title: getV2Messages(locale).metrics.title,
+    description: getV2Messages(locale).metrics.subtitle,
     alternates: {
       canonical: `/${segment}/v2/metrics`,
     },

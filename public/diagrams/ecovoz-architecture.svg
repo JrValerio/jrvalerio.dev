@@ -22,15 +22,15 @@
 
   <rect class="box" x="80" y="170" width="180" height="120"/>
   <text class="title" x="130" y="220">User</text>
-  <text class="text" x="116" y="250">Voice / Touch</text>
+  <text class="text" x="116" y="250">AAC / Gestures</text>
 
   <rect class="box" x="320" y="120" width="220" height="120"/>
   <text class="title" x="355" y="170">Frontend</text>
-  <text class="text" x="350" y="198">Next.js + TypeScript</text>
+  <text class="text" x="350" y="198">React + TypeScript</text>
 
   <rect class="box" x="320" y="280" width="220" height="120"/>
   <text class="title" x="342" y="330">Interaction</text>
-  <text class="text" x="348" y="358">Web Speech + MediaPipe</text>
+  <text class="text" x="348" y="358">AAC / Keyboard</text>
 
   <rect class="box" x="600" y="120" width="220" height="120"/>
   <text class="title" x="625" y="170">API Gateway</text>
@@ -38,11 +38,11 @@
 
   <rect class="box" x="600" y="280" width="220" height="120"/>
   <text class="title" x="640" y="330">AI Engine</text>
-  <text class="text" x="653" y="358">Python</text>
+  <text class="text" x="653" y="358">Python + MediaPipe</text>
 
   <rect class="box" x="880" y="200" width="220" height="120"/>
   <text class="title" x="924" y="250">Database</text>
-  <text class="text" x="938" y="278">PostgreSQL</text>
+  <text class="text" x="938" y="278">MongoDB</text>
 
   <line class="arrow" x1="260" y1="230" x2="320" y2="180"/>
   <line class="arrow" x1="260" y1="230" x2="320" y2="340"/>

@@ -1,5 +1,6 @@
 "use client";
 
+import type { V2Locale } from "../../i18n/v2";
 import { useMemo, useState, type MouseEvent } from "react";
 import ReactFlow, {
   Background,
@@ -27,73 +28,44 @@ const baseNodeStyle = {
   lineHeight: 1.4,
 };
 
-const baseNodes: Node<EcoNodeData>[] = [
-  {
-    id: "user",
-    position: { x: 10, y: 160 },
-    data: {
-      label: "User",
-      description: "Pessoa utilizando o fluxo assistivo.",
-      responsibilities: [
-        "Interacao por voz, teclado e controles visuais",
-        "Consumo de feedback textual e sonoro",
-      ],
-    },
-    style: baseNodeStyle,
-  },
-  {
-    id: "web-app",
-    position: { x: 250, y: 160 },
-    data: {
-      label: "Web App (Next.js)",
-      description: "Camada de apresentacao e fluxo de experiencia.",
-      responsibilities: [
-        "Renderizacao de UI acessivel",
-        "Orquestracao de interacoes do usuario",
-      ],
-    },
-    style: baseNodeStyle,
-  },
-  {
-    id: "api-gateway",
-    position: { x: 490, y: 160 },
-    data: {
-      label: "API Gateway (Node.js)",
-      description: "Camada de entrada para rotas e politicas de dominio.",
-      responsibilities: [
-        "Validacao e normalizacao de requests",
-        "Rate limit, logging e controle de sessao",
-      ],
-    },
-    style: baseNodeStyle,
-  },
-  {
-    id: "ai-engine",
-    position: { x: 730, y: 160 },
-    data: {
-      label: "AI Engine (Python)",
-      description: "Camada de inferencia e processamento multimodal.",
-      responsibilities: [
-        "Reconhecimento de voz e gestos",
-        "Pipeline de inferencia e resposta contextual",
-      ],
-    },
-    style: baseNodeStyle,
-  },
-  {
-    id: "data",
-    position: { x: 490, y: 330 },
-    data: {
-      label: "Data Layer (PostgreSQL)",
-      description: "Persistencia de contexto e dados de uso.",
-      responsibilities: [
-        "Historico de interacoes e perfis",
-        "Armazenamento de configuracoes assistivas",
-      ],
-    },
-    style: baseNodeStyle,
-  },
+const positions = [
+  { id: "user", position: { x: 10, y: 160 } },
+  { id: "web-app", position: { x: 250, y: 160 } },
+  { id: "api-gateway", position: { x: 490, y: 160 } },
+  { id: "ai-engine", position: { x: 730, y: 160 } },
+  { id: "data", position: { x: 490, y: 330 } },
 ];
+
+const descriptions: Record<V2Locale, [string, string, string[]][]> = {
+  "pt-BR": [
+    ["Usuário", "Pessoa utilizando o fluxo assistivo.", ["CAA, gestos e teclado", "Retorno textual e sonoro"]],
+    ["Web (React + Vite)", "Interface e composição de frases.", ["Painel de CAA acessível", "Interações e sugestões"]],
+    ["API (Node.js / Express)", "Camada de comunicação e acesso.", ["Validação de requisições", "Controle de acesso e sessão"]],
+    ["Motor de IA (Python)", "Inferência de gestos e processamento multimodal.", ["FastAPI e MediaPipe", "Reconhecimento de voz parcial"]],
+    ["Dados (MongoDB)", "Persistência de contexto e eventos.", ["Histórico e perfis", "Configurações assistivas"]],
+  ],
+  "en-GB": [
+    ["User", "Person using the assistive flow.", ["AAC, gestures and keyboard", "Text and audio feedback"]],
+    ["Web (React + Vite)", "Interface and phrase composition.", ["Accessible AAC board", "Interactions and suggestions"]],
+    ["API (Node.js / Express)", "Communication and access layer.", ["Request validation", "Access and session control"]],
+    ["AI engine (Python)", "Gesture inference and multimodal processing.", ["FastAPI and MediaPipe", "Partial voice recognition"]],
+    ["Data (MongoDB)", "Persistence of context and events.", ["History and profiles", "Assistive settings"]],
+  ],
+  es: [
+    ["Usuario", "Persona que utiliza el flujo asistido.", ["CAA, gestos y teclado", "Respuesta textual y sonora"]],
+    ["Web (React + Vite)", "Interfaz y composición de frases.", ["Tablero CAA accesible", "Interacciones y sugerencias"]],
+    ["API (Node.js / Express)", "Capa de comunicación y acceso.", ["Validación de solicitudes", "Control de acceso y sesión"]],
+    ["Motor de IA (Python)", "Inferencia de gestos y procesamiento multimodal.", ["FastAPI y MediaPipe", "Reconocimiento de voz parcial"]],
+    ["Datos (MongoDB)", "Persistencia de contexto y eventos.", ["Historial y perfiles", "Configuraciones asistivas"]],
+  ],
+};
+
+function getNodes(locale: V2Locale): Node<EcoNodeData>[] {
+  return positions.map((node, index) => {
+    const [label, description, responsibilities] = descriptions[locale][index];
+    return { ...node, data: { label, description, responsibilities }, style: baseNodeStyle };
+  });
+}
 
 const edges: Edge[] = [
   {
@@ -127,21 +99,14 @@ const edges: Edge[] = [
     markerEnd: { type: MarkerType.ArrowClosed },
     style: { stroke: "var(--jr-border)", strokeWidth: 1.2 },
   },
-  {
-    id: "ai-data",
-    source: "ai-engine",
-    target: "data",
-    markerEnd: { type: MarkerType.ArrowClosed },
-    style: { stroke: "var(--jr-border)", strokeWidth: 1.2 },
-  },
 ];
 
-export default function EcoVozArchitecture() {
+export default function EcoVozArchitecture({ locale = "pt-BR" }: { locale?: V2Locale }) {
   const [activeNodeId, setActiveNodeId] = useState("web-app");
 
   const nodes = useMemo(
     () =>
-      baseNodes.map((node) => {
+      getNodes(locale).map((node) => {
         const isActive = node.id === activeNodeId;
         return {
           ...node,
@@ -152,7 +117,7 @@ export default function EcoVozArchitecture() {
           },
         };
       }),
-    [activeNodeId]
+    [activeNodeId, locale]
   );
 
   const activeNode = useMemo(
@@ -194,7 +159,7 @@ export default function EcoVozArchitecture() {
       </div>
 
       <aside className="jr-surface-card p-5">
-        <p className="jr-meta mb-2">Selected Node</p>
+        <p className="jr-meta mb-2">{({ "pt-BR": "Nó selecionado", "en-GB": "Selected node", es: "Nodo seleccionado" })[locale]}</p>
         <h3 className="text-lg font-semibold text-[var(--jr-text)]">{activeNode.data.label}</h3>
         <p className="mt-3 text-sm leading-7 text-[var(--jr-muted)]">{activeNode.data.description}</p>
         <ul className="mt-4 grid gap-2">

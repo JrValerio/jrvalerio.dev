@@ -44,7 +44,7 @@ function renderBlock(block: AdrSectionBlock, key: string) {
         {block.lines.map((line) => (
           <li
             key={`${key}-${line}`}
-            className="rounded-lg border border-[var(--jr-border)] bg-[var(--jr-surface)] px-4 py-3 text-sm text-[var(--jr-text)]"
+            className="jr-detail-card px-4 py-3 text-sm text-[var(--jr-text)]"
           >
             {line}
           </li>
@@ -67,7 +67,7 @@ export default function AdrDetailContent({
 }: AdrDetailContentProps) {
   const messages = getV2Messages(locale);
   const sections = parseAdrSections(adr.content);
-  const navigation = getAdrNavigation(adr.slug);
+  const navigation = getAdrNavigation(adr.slug, locale);
 
   return (
     <>
@@ -104,11 +104,11 @@ export default function AdrDetailContent({
           ) : null}
 
           <div className="mt-8 grid gap-5 sm:grid-cols-2">
-            <div className="rounded-lg border border-[var(--jr-border)] bg-[var(--jr-surface)] px-4 py-4">
+            <div className="jr-detail-card px-4 py-4">
               <p className="jr-meta-label">{messages.engineering.statusLabel}</p>
               <p className="text-sm text-[var(--jr-text)]">{messages.engineering.status[adr.status]}</p>
             </div>
-            <div className="rounded-lg border border-[var(--jr-border)] bg-[var(--jr-surface)] px-4 py-4">
+            <div className="jr-detail-card px-4 py-4">
               <p className="jr-meta-label">{messages.engineering.publishedLabel}</p>
               <p className="text-sm text-[var(--jr-text)]">{formatAdrDate(adr.date, locale)}</p>
             </div>

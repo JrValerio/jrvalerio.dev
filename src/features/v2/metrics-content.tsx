@@ -13,21 +13,17 @@ type PipelineStep = {
   command: string;
 };
 
-type BundleHistoryPoint = {
-  valueKb: number;
-};
-
 const budgetMetrics: BudgetMetric[] = [
   {
-    route: "/v2/page",
-    limit: "110.00 kB (gzip)",
-    measured: "104.41 kB (gzip)",
+    route: "/v2",
+    limit: "233.00 kB (gzip)",
+    measured: "230.32 kB (gzip)",
     status: "PASS",
   },
   {
-    route: "/v2/projetos/[slug]/page",
-    limit: "120.00 kB (gzip)",
-    measured: "109.17 kB (gzip)",
+    route: "/v2/projetos/ecovoz",
+    limit: "240.00 kB (gzip)",
+    measured: "236.87 kB (gzip)",
     status: "PASS",
   },
 ];
@@ -40,19 +36,11 @@ const pipelineSteps: PipelineStep[] = [
   { command: "npm run check:bundle && npm run check:bundle:case" },
 ];
 
-const bundleHistory: BundleHistoryPoint[] = [
-  { valueKb: 145 },
-  { valueKb: 128 },
-  { valueKb: 112 },
-  { valueKb: 107 },
+const bundleHistory = [
+  { valueKb: 230.32, limitKb: 233 },
+  { valueKb: 236.87, limitKb: 240 },
 ];
-
-const maxHistoryValue = Math.max(...bundleHistory.map((point) => point.valueKb));
-const initialBundleValue = bundleHistory[0]?.valueKb ?? 0;
-const latestBundleValue = bundleHistory[bundleHistory.length - 1]?.valueKb ?? 0;
-const bundleReduction = initialBundleValue - latestBundleValue;
-const bundleReductionPercent =
-  initialBundleValue > 0 ? (bundleReduction / initialBundleValue) * 100 : 0;
+const sourceUrl = "https://github.com/JrValerio/jrvalerio.dev/actions/runs/52003929073/job/160790391312";
 
 type MetricsContentProps = {
   locale: V2Locale;
@@ -77,7 +65,7 @@ export default function MetricsContent({ locale, prefixed }: MetricsContentProps
           {messages.metrics.summaryCards.map((metric) => (
             <article
               key={metric.name}
-              className="rounded-xl border border-[var(--jr-border)] bg-[var(--jr-surface)] p-5"
+              className="jr-detail-card p-5"
             >
               <p className="jr-meta">{metric.name}</p>
               <p className="mt-2 text-2xl font-semibold text-[var(--jr-text)]">{metric.value}</p>
@@ -93,28 +81,26 @@ export default function MetricsContent({ locale, prefixed }: MetricsContentProps
       >
         <p className="jr-body text-[var(--jr-muted)]">
           {messages.metrics.bundleReductionPrefix}{" "}
-          <strong className="text-[var(--jr-text)]">
-            {bundleReduction.toFixed(0)} kB ({bundleReductionPercent.toFixed(1)}%)
-          </strong>{" "}
+          <a className="jr-link" href={sourceUrl} target="_blank" rel="noopener noreferrer">eddd9d0 · CI #52003929073</a>{" "}
           {messages.metrics.bundleReductionSuffix}
         </p>
 
         <div className="mt-6 grid gap-3">
           {bundleHistory.map((point, index) => {
-            const ratio = maxHistoryValue > 0 ? (point.valueKb / maxHistoryValue) * 100 : 0;
+            const ratio = Math.min(100, (point.valueKb / point.limitKb) * 100);
             const localizedPoint = messages.metrics.bundleHistory[index];
             if (!localizedPoint) return null;
 
             return (
               <article
                 key={localizedPoint.milestone}
-                className="rounded-lg border border-[var(--jr-border)] bg-[var(--jr-surface)] px-4 py-4"
+                className="jr-detail-card px-4 py-4"
               >
                 <div className="mb-2 flex items-center justify-between gap-4">
                   <p className="text-sm font-semibold text-[var(--jr-text)]">
                     {localizedPoint.milestone}
                   </p>
-                  <p className="jr-meta">{point.valueKb} kB</p>
+                  <p className="jr-meta">{point.valueKb.toFixed(2)} / {point.limitKb} kB</p>
                 </div>
                 <div className="h-2 overflow-hidden rounded bg-[var(--jr-border)]">
                   <div
@@ -138,7 +124,7 @@ export default function MetricsContent({ locale, prefixed }: MetricsContentProps
           {budgetMetrics.map((item) => (
             <article
               key={item.route}
-              className="rounded-xl border border-[var(--jr-border)] bg-[var(--jr-surface)] p-6"
+              className="jr-detail-card p-6"
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h3 className="text-sm font-semibold text-[var(--jr-text)]">{item.route}</h3>
@@ -166,7 +152,7 @@ export default function MetricsContent({ locale, prefixed }: MetricsContentProps
           {pipelineSteps.map((step, index) => (
             <li
               key={step.command}
-              className="rounded-lg border border-[var(--jr-border)] bg-[var(--jr-surface)] px-4 py-3"
+              className="jr-detail-card px-4 py-3"
             >
               <p className="text-sm text-[var(--jr-text)]">
                 <span className="mr-2 text-[var(--jr-accent)]">

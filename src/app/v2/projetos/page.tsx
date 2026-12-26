@@ -7,6 +7,8 @@ import { getV2Messages, toLocalePath } from "../../../i18n/v2";
 export const dynamic = "force-static";
 
 export const metadata: Metadata = {
+  title: getV2Messages("pt-BR").work.allTitle,
+  description: getV2Messages("pt-BR").work.allSubtitle,
   alternates: {
     canonical: "/v2/projetos",
   },

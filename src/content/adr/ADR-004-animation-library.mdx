@@ -65,3 +65,5 @@ Rationale for `motion` over `framer-motion`:
 - `.jr-reveal` CSS block removed; replaced with `.jr-slide-in` (transform-only, `prefers-reduced-motion` via `@media` query).
 
 **Bundle observation (measured 2026-05-29):** Next.js 15 code-splits client components declared inside layouts out of the initial route bundle when the route does not itself import them. `PageTransition` (with `AnimatePresence` + `LazyMotion`) appears only in the routes that have client interactions; the static-only home page (`/v2/page`) retained 100.39 kB — identical to its pre-Phase-3 size. This is the opposite of what the AnimatePresence docs imply ("add it to your layout"). Measure; don't assume.
+
+Historical note: the WebGL measurements, versions and thresholds above describe the May 2026 investigation, not the current Canvas 2D release.

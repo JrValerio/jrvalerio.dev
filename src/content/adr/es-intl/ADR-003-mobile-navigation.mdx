@@ -1,0 +1,22 @@
+---
+id: ADR-003
+date: 2026-03-06
+status: accepted
+title: "Estrategia de navegación adaptable en la cabecera"
+summary: "Separar la navegación en un componente cliente con menú móvil, enlace activo y bloqueo del desplazamiento del shell sin convertir todo el diseño en cliente."
+tags: [navegación, móvil, accesibilidad]
+---
+
+## Contexto
+
+La cabecera del shell funcionaba bien en escritorio, pero la navegación horizontal no se adaptaba a pantallas pequeñas. La solución debía conservar el renderizado en servidor y añadir interacción al menú móvil y a la paleta de comandos.
+
+## Decisión
+
+Extraer la navegación de la cabecera a un componente cliente dedicado. Añadir un botón de menú por debajo del punto de ruptura de escritorio, cerrar el panel al cambiar de ruta o pulsar Escape, marcar enlaces activos con aria-current y bloquear el desplazamiento del shell mientras el menú esté abierto.
+
+## Consecuencias
+
+- La navegación móvil queda aislada en un componente cliente sin propagar el estado a todo el shell.
+- Mejora la accesibilidad mediante estado explícito, cierre con teclado y semántica de ruta activa.
+- El shell mantiene su estructura orientada al servidor y admite navegación adaptable.
