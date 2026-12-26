@@ -1,22 +1,8 @@
 "use client";
 
 /**
- * IntersectionObserver-gated WebGL background loader.
- *
- * Problem: Three.js lazy chunks fired long tasks at t≈5 s on 4G throttle
- * (even with requestIdleCallback), because the rIC timeout of 2 s expired
- * inside Chrome's LCP measurement window. The full-page recomposition at 5 s
- * reset Chrome's LCP timestamps to those late values (see ADR-006).
- *
- * Fix: use IntersectionObserver on a fixed sentinel so the dynamic import
- * only begins when the browser detects the sentinel is in the viewport.
- * Because the sentinel is full-screen and fixed, it's immediately intersecting
- * on load — but the IO callback fires asynchronously (next task boundary),
- * giving the main thread a chance to complete first paint and close the LCP
- * measurement window before Three.js starts downloading.
- *
- * Fallback: 5 s setTimeout ensures the background eventually loads for users
- * who never trigger IO (e.g. bfcache restores, rare edge cases).
+ * Defer the decorative particle field until the fixed sentinel intersects.
+ * This preserves the existing first-paint/lazy-load behavior.
  */
 
 import dynamic from "next/dynamic";
