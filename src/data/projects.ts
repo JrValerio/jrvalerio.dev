@@ -79,7 +79,6 @@ const projectEntries: ProjectIdentity[] = [
     cover: "/diagrams/ecovoz-architecture-pt-br.svg",
     architectureDiagram: "/diagrams/ecovoz-architecture-pt-br.svg",
     stack: ["React", "TypeScript", "Vite", "Node.js", "Express", "Python", "FastAPI", "MediaPipe", "MongoDB"],
-    repo: "https://github.com/JrValerio/EcoVoz",
   },
   {
     slug: "control-finance",
@@ -89,7 +88,6 @@ const projectEntries: ProjectIdentity[] = [
     updatedAt: new Date("2025-11-10"),
     cover: "/projects/control-finance.jpg",
     stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Node.js", "Express", "PostgreSQL", "Expo", "React Native"],
-    repo: "https://github.com/JrValerio/Control-Finance",
   },
   {
     slug: "jr-minimal-portfolio",

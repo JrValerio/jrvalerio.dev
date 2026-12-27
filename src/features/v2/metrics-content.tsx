@@ -17,13 +17,13 @@ const budgetMetrics: BudgetMetric[] = [
   {
     route: "/v2",
     limit: "233.00 kB (gzip)",
-    measured: "230.32 kB (gzip)",
+    measured: "230.51 kB (gzip)",
     status: "PASS",
   },
   {
     route: "/v2/projetos/ecovoz",
     limit: "240.00 kB (gzip)",
-    measured: "236.87 kB (gzip)",
+    measured: "237.07 kB (gzip)",
     status: "PASS",
   },
 ];
@@ -37,10 +37,10 @@ const pipelineSteps: PipelineStep[] = [
 ];
 
 const bundleHistory = [
-  { valueKb: 230.32, limitKb: 233 },
-  { valueKb: 236.87, limitKb: 240 },
+  { valueKb: 230.51, limitKb: 233 },
+  { valueKb: 237.07, limitKb: 240 },
 ];
-const sourceUrl = "https://github.com/JrValerio/jrvalerio.dev/actions/runs/52003929073/job/160790391312";
+const sourceUrl = "https://github.com/JrValerio/jrvalerio.dev/actions/runs/52026154528/job/160861519040";
 
 type MetricsContentProps = {
   locale: V2Locale;
@@ -81,7 +81,7 @@ export default function MetricsContent({ locale, prefixed }: MetricsContentProps
       >
         <p className="jr-body text-[var(--jr-muted)]">
           {messages.metrics.bundleReductionPrefix}{" "}
-          <a className="jr-link" href={sourceUrl} target="_blank" rel="noopener noreferrer">eddd9d0 · CI #52003929073</a>{" "}
+          <a className="jr-link" href={sourceUrl} target="_blank" rel="noopener noreferrer">4f83dd1b · CI #52026154528</a>{" "}
           {messages.metrics.bundleReductionSuffix}
         </p>
 

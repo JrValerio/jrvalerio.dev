@@ -1,0 +1,20 @@
+---
+id: ADR-008
+title: "Localised content and verifiable metrics"
+date: 2026-12-26
+status: accepted
+tags: [ui, accessibility, quality]
+summary: "Maintain complete translated content and identify the commit and CI run behind each measurement."
+---
+
+## Context
+
+The translated routes formerly mixed languages in case studies and technical documents. Earlier measurements also lacked a clear distinction between CI snapshots and live analytics.
+
+## Decision
+
+Maintain project identity and route slugs while translating case studies, decision records and UI copy. Present build metrics as dated, source-linked CI snapshots rather than live telemetry.
+
+## Consequences
+
+Keep localisation regression tests and link metrics to the measured commit. Review content and accessibility when introducing new pages. The published content revision is PR #49.

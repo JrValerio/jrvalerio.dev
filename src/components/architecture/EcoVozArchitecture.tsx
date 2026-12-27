@@ -6,7 +6,6 @@ import ReactFlow, {
   Background,
   Controls,
   MarkerType,
-  MiniMap,
   type Edge,
   type Node,
 } from "reactflow";
@@ -130,35 +129,26 @@ export default function EcoVozArchitecture({ locale = "pt-BR" }: { locale?: V2Lo
   };
 
   return (
-    <div className="grid gap-4 xl:grid-cols-[1.6fr,1fr]">
-      <div className="jr-surface-card h-[460px] overflow-hidden">
+    <div className="grid gap-4">
+      <div className="jr-surface-card h-[400px] sm:h-[440px] overflow-hidden">
         <ReactFlow
           nodes={nodes}
           edges={edges}
           fitView
           fitViewOptions={{ padding: 0.2 }}
-          minZoom={0.5}
+          minZoom={0.25}
           maxZoom={1.6}
           onNodeClick={handleNodeClick}
           defaultEdgeOptions={{ type: "smoothstep" }}
           proOptions={{ hideAttribution: true }}
         >
-          <MiniMap
-            pannable
-            zoomable
-            nodeColor={() => "rgba(255,255,255,0.35)"}
-            maskColor="rgba(0,0,0,0.45)"
-            style={{
-              background: "rgba(10, 10, 10, 0.78)",
-              border: "1px solid var(--jr-border)",
-            }}
-          />
           <Controls />
-          <Background color="rgba(255,255,255,0.10)" gap={24} />
+          <Background color="var(--jr-border)" gap={24} />
         </ReactFlow>
       </div>
 
-      <aside className="jr-surface-card p-5">
+      <aside className="jr-detail-card p-5" aria-live="polite">
+        <div className="mb-4 flex flex-wrap gap-2">{nodes.map(node => <button key={node.id} type="button" aria-pressed={activeNodeId === node.id} onClick={() => setActiveNodeId(node.id)} className="min-h-11 rounded-lg border border-[var(--jr-border)] px-3 py-2 text-xs text-[var(--jr-text)] aria-pressed:border-[var(--jr-accent)]">{node.data.label}</button>)}</div>
         <p className="jr-meta mb-2">{({ "pt-BR": "Nó selecionado", "en-GB": "Selected node", es: "Nodo seleccionado" })[locale]}</p>
         <h3 className="text-lg font-semibold text-[var(--jr-text)]">{activeNode.data.label}</h3>
         <p className="mt-3 text-sm leading-7 text-[var(--jr-muted)]">{activeNode.data.description}</p>

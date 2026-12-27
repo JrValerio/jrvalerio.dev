@@ -1026,3 +1026,6 @@ html[data-theme="dark"] .frame_line {
   }
 }
   
+
+/* Catalog expands independently; the home and reading widths stay unchanged. */
+#work > .jr-container { max-width: 1120px; }

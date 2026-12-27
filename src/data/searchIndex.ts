@@ -24,7 +24,7 @@ function getLocalizedBaseIndex(locale: V2Locale): Omit<SearchIndexItem, "path">[
         keywords: ["projects", "case study", "work"],
       },
       {
-        title: "Archive",
+        title: "Studies & experiments",
         description: "History of previous projects and iterations.",
         group: "Page",
         keywords: ["archive", "history", "legacy"],
@@ -107,7 +107,7 @@ function getLocalizedBaseIndex(locale: V2Locale): Omit<SearchIndexItem, "path">[
         keywords: ["proyectos", "case study", "work"],
       },
       {
-        title: "Archivo",
+        title: "Estudios y experimentos",
         description: "Historial de proyectos e iteraciones anteriores.",
         group: "Page",
         keywords: ["archivo", "historial", "legacy"],
@@ -189,7 +189,7 @@ function getLocalizedBaseIndex(locale: V2Locale): Omit<SearchIndexItem, "path">[
       keywords: ["projects", "projetos", "case study", "work"],
     },
     {
-      title: "Arquivo",
+      title: "Estudos e experimentos",
       description: "Historico de projetos e iteracoes anteriores.",
       group: "Page",
       keywords: ["archive", "historico", "legacy"],
@@ -273,10 +273,12 @@ const basePaths = [
   "/v2/projetos/kenzie-hub",
 ];
 
+const showcaseIndex = [["sessao-aberta","Sessão Aberta"],["admadureira-atibaia","AD Madureira Atibaia"],["zion","Zion"],["agente-obs","Agente OBS"],["agente-dev","Agente DEV / Time DEV"],["agente-live","Agente Live"],["ui24r","Agente Ui24R"],["fio-e-forma","Fio & Forma"]];
+
 export function getSearchIndex(locale: V2Locale, prefixed: boolean): SearchIndexItem[] {
   const localized = getLocalizedBaseIndex(locale);
-  return localized.map((item, index) => ({
+  return [...localized.map((item, index) => ({
     ...item,
     path: toLocalePath(basePaths[index] ?? "/v2", locale, prefixed),
-  }));
+  })), ...showcaseIndex.map(([slug,title]) => ({ title, description: ({ "pt-BR": "Projeto no catálogo", "en-GB": "Project in the catalogue", es: "Proyecto del catálogo" })[locale], path: toLocalePath("/v2/projetos", locale, prefixed) + "#" + slug, group: "Project" as const, keywords: [title] }))];
 }

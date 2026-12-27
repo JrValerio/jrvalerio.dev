@@ -81,6 +81,9 @@ export default function CommandPalette({ locale, prefixed, messages }: CommandPa
             onSelect={() => {
               router.push(item.path);
               setOpen(false);
+              // Same-route anchor navigation does not change pathname.
+              const anchor = item.path.split("#")[1];
+              if (anchor) requestAnimationFrame(() => document.getElementById(anchor)?.scrollIntoView({block: "start", behavior: "instant"}));
             }}
           >
             <div className="flex flex-col">

@@ -1,0 +1,20 @@
+---
+id: ADR-007
+title: "Partículas Canvas 2D — versión interactiva V3"
+date: 2026-12-26
+status: accepted
+tags: [ui, accessibility, quality]
+summary: "Preservar la identidad visual con partículas interactivas en Canvas 2D, cargadas después del primer renderizado."
+---
+
+## Contexto
+
+El portafolio publicado usa un campo interactivo de partículas. Los datos históricos de rendimiento WebGL corresponden a la implementación anterior, no a la actual.
+
+## Decisión
+
+Mantener V3 en Canvas 2D; diferir la capa decorativa, preservar el acceso del puntero y la preferencia de movimiento reducido. No modificar el efecto en revisiones de diseño ajenas.
+
+## Consecuencias
+
+Validar la interacción, la animación y el movimiento reducido en pruebas de navegador. Mantener el contenido legible sin animación. La versión publicada corresponde al PR #48.

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useReducedMotion } from "motion/react";
+import { statusLabels } from "../data/project-status";
 import type { Project } from "../data/projects";
 import { trackEvent } from "../lib/analytics";
 import { getProjectReadingTime } from "../lib/project-reading-time";
@@ -13,15 +13,6 @@ type ProjectCardProps = {
   prefixed?: boolean;
 };
 
-const cardVariants = {
-  hidden: { opacity: 0, y: 16 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] as const },
-  },
-};
-
 export default function ProjectCard({
   project,
   locale = "pt-BR",
@@ -29,31 +20,23 @@ export default function ProjectCard({
 }: ProjectCardProps) {
   const messages = getV2Messages(locale);
   const readingTime = getProjectReadingTime(project);
-  const shouldReduce = useReducedMotion();
+  const status = project.slug === "ecovoz" || project.slug === "control-finance" ? "private" : project.slug === "kenzie-hub" ? "study" : "published";
 
   return (
-    <motion.article
-      className="group border-b border-(--jr-border) py-8 transition-colors duration-300 hover:border-(--jr-accent)"
-      variants={cardVariants}
-      initial={shouldReduce ? "visible" : "hidden"}
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.3 }}
-    >
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="max-w-3xl">
-          <p className="jr-meta mb-2">{project.category}</p>
-          <h3 className="text-2xl font-semibold tracking-tight text-(--jr-text) transition-transform duration-300 group-hover:translate-x-1">
+    <article className="jr-surface-card group flex h-full min-w-0 flex-col p-5">
+      <div className="flex flex-col gap-2">
+        <div className="min-w-0">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2"><p className="jr-meta">{project.category}</p><span className="jr-meta rounded-full border border-[var(--jr-border)] px-2 py-1">{statusLabels[locale][status]}</span></div>
+          <h2 className="text-xl font-semibold tracking-tight text-(--jr-text)">
             {project.title}
-          </h3>
+          </h2>
           <p className="jr-body mt-4 text-(--jr-muted)">{project.summary}</p>
-          <p className="jr-meta mt-4">
-            {project.stack.join(" • ")} • {readingTime} {messages.work.readTime}
-          </p>
+          <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={messages.stack.title}>{project.stack.map(tech => <li key={tech} className="rounded-full border border-[var(--jr-border)] px-2 py-1 text-xs text-[var(--jr-muted)]">{tech}</li>)}</ul>
+          <p className="jr-meta mt-3">{project.year} · {readingTime} {messages.work.readTime}</p>
         </div>
-        <span className="jr-meta">{project.year}</span>
       </div>
 
-      <div className="mt-6 flex flex-wrap items-center gap-5">
+      <div className="mt-auto flex flex-wrap items-center gap-4 pt-5">
         <Link
           href={toLocalePath(`/v2/projetos/${project.slug}`, locale, prefixed)}
           prefetch
@@ -108,6 +91,6 @@ export default function ProjectCard({
           </a>
         ) : null}
       </div>
-    </motion.article>
+    </article>
   );
 }

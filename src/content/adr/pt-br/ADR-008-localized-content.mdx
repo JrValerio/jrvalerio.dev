@@ -1,0 +1,20 @@
+---
+id: ADR-008
+title: "Conteúdo localizado e métricas verificáveis"
+date: 2026-12-26
+status: accepted
+tags: [ui, accessibility, quality]
+summary: "Manter conteúdo traduzido por completo e identificar o commit e a execução de CI que originaram cada medição."
+---
+
+## Contexto
+
+As rotas traduzidas misturavam idiomas em estudos de caso e documentos técnicos. Medições anteriores também não distinguiam claramente registros de CI de análise em tempo real.
+
+## Decisão
+
+Manter a identidade e os identificadores das rotas enquanto se traduzem estudos de caso, decisões e textos da interface. Apresentar métricas de build como registros datados de CI, com fonte, e não como telemetria ao vivo.
+
+## Consequências
+
+Manter testes de regressão de idioma e relacionar métricas ao commit medido. Revisar conteúdo e acessibilidade ao incluir novas páginas. A revisão publicada corresponde ao PR #49.
