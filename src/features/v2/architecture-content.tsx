@@ -46,13 +46,6 @@ export default function ArchitectureContent({ locale, prefixed }: ArchitectureCo
       </Section>
 
       <Section
-        title={messages.architecture.c4Title}
-        subtitle={messages.architecture.c4Subtitle}
-      >
-        <EcoVozArchitecture locale={locale} />
-      </Section>
-
-      <Section
         title={messages.architecture.requestFlowTitle}
         subtitle={messages.architecture.requestFlowSubtitle}
       >
@@ -67,6 +60,13 @@ export default function ArchitectureContent({ locale, prefixed }: ArchitectureCo
             </li>
           ))}
         </ol>
+      </Section>
+
+      <Section
+        title={messages.architecture.c4Title}
+        subtitle={messages.architecture.c4Subtitle}
+      >
+        <EcoVozArchitecture locale={locale} />
       </Section>
 
       <Section

@@ -219,13 +219,13 @@ export default function ProjectDetailContent({
         title={messages.caseStudy.links}
         subtitle={messages.caseStudy.linksSubtitle}
       >
-        <ProjectOutboundLinks
+        {!project.url && !project.repo ? <p className="jr-body text-[var(--jr-muted)]">{({ "pt-BR": "Projeto privado. Código-fonte e documentos internos não são públicos.", "en-GB": "Private project. Source code and internal documents are not public.", es: "Proyecto privado. El código fuente y los documentos internos no son públicos." })[locale]}</p> : <ProjectOutboundLinks
           slug={project.slug}
           category={project.analyticsCategory}
           url={project.url}
           repo={project.repo}
           labels={messages.caseStudy}
-        />
+        />}
       </Section>
     </>
   );

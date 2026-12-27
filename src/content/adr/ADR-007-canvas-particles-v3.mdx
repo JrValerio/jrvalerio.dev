@@ -1,0 +1,20 @@
+---
+id: ADR-007
+title: "Canvas 2D particles — interactive V3"
+date: 2026-12-26
+status: accepted
+tags: [ui, accessibility, quality]
+summary: "Preserve the visual identity using the interactive Canvas 2D particle field, loaded after the first paint."
+---
+
+## Context
+
+The published portfolio uses an interactive particle field. The earlier WebGL performance record belongs to the historical implementation, not the current field.
+
+## Decision
+
+Keep V3 in Canvas 2D; defer the decorative layer until after initial paint, preserve pointer access and reduced-motion preferences. Do not change it during unrelated layout revisions.
+
+## Consequences
+
+Validate pointer interaction, animation and reduced motion in browser tests. Keep page content readable independently of animation. The published revision is PR #48.

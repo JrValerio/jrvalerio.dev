@@ -2,6 +2,8 @@ import Link from "next/link";
 import Section from "./UI/Section";
 import { getLocalizedProjects } from "../data/projects";
 import ProjectCard from "./ProjectCard";
+import ShowcaseCard from "./ShowcaseCard";
+import { getShowcaseProjects } from "../data/showcase-projects";
 import { getV2Messages, toLocalePath, type V2Locale } from "../i18n/v2";
 
 type WorkProps = {
@@ -31,7 +33,7 @@ export default function Work({
 
   return (
     <Section id="work" title={sectionTitle} subtitle={sectionSubtitle} headingAs={headingAs}>
-      <div>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-project-grid>
         {items.map((project) => (
           <ProjectCard
             key={project.slug}
@@ -40,6 +42,7 @@ export default function Work({
             prefixed={prefixed}
           />
         ))}
+        {limit === undefined && getShowcaseProjects(locale).map(project => <ShowcaseCard key={project.slug} project={project} locale={locale} />)}
       </div>
 
       {showViewAll ? (
